@@ -1,0 +1,3961 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026聖誕聯歡BBQ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts & Traditional Chinese Pixel Fonts (Cubic 11 + Fusion Pixel 12px Proportional zh_hant + Press Start 2P + Noto Sans TC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cubic+11&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fusion-pixel-font@2024.08.28/dist/fusion-pixel-12px-proportional-zh_hant.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --tiffany-main: #128292;
+      --tiffany-mid: #0e7484;
+      --tiffany-dark: #074752;
+      --aqua-shadow: #5EEAD4;
+      --aqua-soft: #E0F7F8;
+      --santa-red: #dc2626;
+      --pine-green: #16a34a;
+      --festive-gold: #F4B41A;
+      --font-pixel-cjk: 'Cubic 11', 'fusion-pixel-12px-proportional-zh_hant', 'Noto Sans TC', 'PingFang TC', sans-serif;
+      --font-body-cjk: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    /* Natural iOS scrolling: top header & bottom nav stay sticky without locking viewport */
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body-cjk);
+      background-color: #06353d;
+      color: var(--tiffany-dark);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    button, a, input, select, textarea {
+      touch-action: manipulation;
+      font-family: inherit;
+    }
+
+    input, select, textarea {
+      user-select: text;
+    }
+
+    input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),
+    textarea {
+      font-size: 16px !important;
+    }
+
+    /* Full unclipped placeholder text inside 1:1 備註 * box */
+    #receipt-note-input::placeholder {
+      font-size: 11px;
+      letter-spacing: -0.015em;
+    }
+
+    .font-pixel-en {
+      font-family: 'Press Start 2P', var(--font-pixel-cjk), monospace;
+    }
+
+    .font-pixel-cjk {
+      font-family: var(--font-pixel-cjk);
+    }
+
+    /* Pixel header with full Traditional Chinese / Cantonese character coverage */
+    .header-title-wrap {
+      font-family: var(--font-pixel-cjk);
+      font-weight: 700;
+      -webkit-text-stroke: 0.6px #ffffff;
+      text-shadow: 2.5px 2.5px 0px var(--tiffany-dark);
+      letter-spacing: 0.06em;
+    }
+
+    .header-num-square {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.72em;
+      letter-spacing: 0.02em;
+      display: inline-block;
+      margin: 0 0.24em;
+    }
+
+    .pixel-art-svg {
+      shape-rendering: crispEdges;
+      image-rendering: pixelated;
+    }
+
+    .tiffany-header {
+      background-color: var(--tiffany-main);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.52) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(94, 234, 212, 0.45) 1px, transparent 1px);
+      background-size: 28px 28px, 18px 18px;
+      background-position: 0 0, 10px 12px;
+      border-bottom: 4px solid var(--tiffany-dark);
+    }
+
+    .pixel-box {
+      background-color: #ffffff;
+      border: 3px solid var(--tiffany-dark);
+      box-shadow: 3px 3px 0px var(--aqua-shadow);
+      border-radius: 6px;
+    }
+
+    .pixel-box-soft {
+      background-color: var(--aqua-soft);
+      border: 3px solid var(--tiffany-dark);
+      box-shadow: 3px 3px 0px var(--aqua-shadow);
+      border-radius: 6px;
+    }
+
+    /* Welcome Banner Frame: unified full-bleed background & retro yellow hard shadow */
+    .welcome-banner-card {
+      border: 3px solid var(--tiffany-dark);
+      box-shadow: 3.5px 3.5px 0px #F4B41A;
+      border-radius: 6px;
+      background-color: #0e7484;
+      overflow: hidden;
+    }
+
+    /* Crisp zero-blur solid offset pixel drop shadow (no -webkit-text-stroke so WebKit never produces jagged spikes) */
+    .pixel-hard-shadow-farewell {
+      color: #F4B41A;
+      text-shadow:
+        2px 2px 0 #074752,
+        4px 4px 0 #074752;
+    }
+
+    /* 0.65s per step (1.95s total for 3 states): syncs card bg, border, outer shadow, headline fill & solid hard shadow */
+    @keyframes party-marquee-flash {
+      0%, 33.32% {
+        background-color: #0e7484;
+        border-color: #074752;
+        box-shadow: 3.5px 3.5px 0px #F4B41A;
+      }
+      33.33%, 66.65% {
+        background-color: #F4B41A;
+        border-color: #074752;
+        box-shadow: 3.5px 3.5px 0px #5EEAD4;
+      }
+      66.66%, 100% {
+        background-color: #128292;
+        border-color: #F4B41A;
+        box-shadow: 3.5px 3.5px 0px #074752;
+      }
+    }
+
+    @keyframes party-headline-flash {
+      0%, 33.32% {
+        color: #F4B41A;
+        text-shadow:
+          2px 2px 0 #074752,
+          3.5px 3.5px 0 #074752;
+      }
+      33.33%, 66.65% {
+        color: #074752;
+        text-shadow:
+          2px 2px 0 #ffffff,
+          3.5px 3.5px 0 #ffffff;
+      }
+      66.66%, 100% {
+        color: #ffffff;
+        text-shadow:
+          2px 2px 0 #074752,
+          3.5px 3.5px 0 #074752;
+      }
+    }
+
+    .banner-party-active {
+      animation: party-marquee-flash 1.95s steps(1, end) infinite;
+    }
+
+    .headline-party-active {
+      animation: party-headline-flash 1.95s steps(1, end) infinite;
+    }
+
+    .banner-farewell-active {
+      background-color: #0e7484;
+      border-color: #074752;
+      box-shadow: 3.5px 3.5px 0px #F4B41A;
+    }
+
+    /* Calibrated 1:1 Symmetrical Welcome Banner Stage */
+    .banner-upper-1to1 {
+      position: relative;
+      width: 100%;
+      height: 126px;
+      z-index: 2;
+    }
+
+    .banner-headline-anchor {
+      position: absolute;
+      top: 54px;
+      left: 8px;
+      right: 8px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .headline-en-compensated {
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      transform: translateY(1px);
+      white-space: nowrap;
+    }
+
+    .headline-cjk-compensated {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .banner-pill-anchor {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 20px;
+      padding: 0 12px;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--tiffany-dark);
+      background-color: var(--aqua-shadow);
+      border: 2px solid var(--tiffany-dark);
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .pixel-btn {
+      border: 3px solid var(--tiffany-dark);
+      box-shadow:
+        inset -2px -2px 0px rgba(0, 0, 0, 0.14),
+        inset 2px 2px 0px rgba(255, 255, 255, 0.35),
+        2.5px 2.5px 0px var(--aqua-shadow);
+      border-radius: 6px;
+      transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+      cursor: pointer;
+    }
+
+    .pixel-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow:
+        inset 2px 2px 0px rgba(0, 0, 0, 0.18),
+        1px 1px 0px var(--tiffany-dark);
+    }
+
+    .pixel-input {
+      border: 3px solid var(--tiffany-dark);
+      box-shadow: inset 2px 2px 0px rgba(7, 71, 82, 0.1);
+      border-radius: 6px;
+      background-color: #ffffff;
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+
+    .pixel-input:focus {
+      outline: none;
+      border-color: var(--tiffany-main);
+      box-shadow: inset 2px 2px 0px rgba(18, 130, 146, 0.18);
+    }
+
+    input[type="datetime-local"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: block;
+      box-sizing: border-box;
+    }
+
+    .bottom-nav {
+      background-color: var(--tiffany-main);
+      border-top: 3px solid var(--tiffany-dark);
+      box-shadow: none;
+    }
+
+    .nav-item-active {
+      background-color: rgba(7, 71, 82, 0.36);
+      border-radius: 6px;
+    }
+
+    .inner-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+    }
+    .inner-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .inner-scroll::-webkit-scrollbar-thumb {
+      background: var(--aqua-shadow);
+      border-radius: 2px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes pixel-shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+    }
+    .input-error-shake {
+      border-color: #dc2626 !important;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.28) !important;
+      animation: pixel-shake 0.35s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NATURAL SCROLL APP FRAME (STICKY TOP & BOTTOM) ==================== -->
+  <div id="app-shell" class="relative max-w-[430px] w-full mx-auto min-h-[100dvh] flex flex-col bg-white">
+
+    <!-- ==================== STICKY TOP HEADER ==================== -->
+    <header class="tiffany-header sticky top-0 shrink-0 h-[78px] px-2 flex items-center justify-center relative z-20">
+      <h1 class="header-title-wrap text-white text-[26px] sm:text-[28px] leading-none whitespace-nowrap text-center">
+        <span class="header-num-square">2026</span>聖誕聯歡<span class="header-num-square">BBQ</span>
+      </h1>
+    </header>
+
+    <!-- ==================== MIDDLE CONTENT AREA (NATURAL VERTICAL SCROLL) ==================== -->
+    <main id="main-scroll-stage" class="flex-1 flex flex-col bg-white relative">
+
+      <!-- ==================== VIEW 0: WELCOME PAGE ==================== -->
+      <section id="view-welcome" class="view-section flex-1 flex flex-col justify-evenly px-4 py-2.5">
+
+        <div class="flex items-end justify-between gap-2 shrink-0">
+          <div class="min-w-0">
+            <div id="welcome-greeting-sub" class="text-xs font-bold text-[#128292] tracking-wide">未請教</div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span id="welcome-user-icon" class="hidden shrink-0"></span>
+              <div id="welcome-user-name" class="text-2xl font-black text-[#074752] truncate leading-tight">
+                稀客到！
+              </div>
+            </div>
+            <div id="welcome-party-badge" class="hidden inline-flex items-center gap-1 mt-1 bg-[#E0F7F8] border-2 border-[#074752] text-[#074752] text-[11px] font-black px-2 py-0.5 rounded-[4px]">
+              <span id="welcome-party-text"></span>
+            </div>
+          </div>
+
+          <!-- Top-right column: Clean single green dot "已駁線" anchored flush right above Identity Button -->
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
+            <div id="sync-status-pill" class="inline-flex items-center gap-1.5 bg-[#074752] border border-[#5EEAD4] px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#E0F7F8] leading-none">
+              <span id="sync-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block shrink-0"></span>
+              <span id="sync-status-text">已駁線</span>
+            </div>
+
+            <button type="button" id="welcome-account-btn" onclick="openIdentityModal()" class="pixel-btn bg-[#fbbf24] hover:bg-[#fcd34d] text-[#074752] font-black text-xs px-3.5 py-2 shrink-0 inline-flex items-center justify-center gap-1.5">
+              <span id="welcome-account-btn-text">→ 響朵！</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Unified Full-Bleed Welcome / Countdown Banner Card with Retro Yellow Hard Shadow -->
+        <div id="welcome-banner-frame" class="welcome-banner-card overflow-hidden shrink-0 flex flex-col mb-0.5">
+          <!-- Upper Stage: Either Countdown Grid OR Full-Bleed Party/Farewell Headline -->
+          <div id="banner-upper-stage" class="relative w-full h-[126px]">
+            <!-- State A: Countdown Active -->
+            <div id="countdown-active-box" class="px-3 py-2 w-full h-full flex flex-col items-center justify-center text-center">
+              <div class="w-full h-full bg-[#E0F7F8] border-2 border-[#074752] rounded-[4px] px-2.5 py-2 flex flex-col justify-center">
+                <div class="text-center text-xs font-black text-[#074752] tracking-widest mb-2">
+                  距離派對尚餘
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-center">
+                  <div class="bg-[#0e7484] text-white border-[3px] border-[#074752] py-1.5 px-0.5 shadow-[2px_2px_0_#5EEAD4] min-w-0 rounded-[4px]">
+                    <div id="cd-days" class="font-pixel-en text-base sm:text-lg text-[#fbbf24] leading-none">09</div>
+                    <div class="text-[11px] font-black text-[#E0F7F8] mt-1 leading-none">日</div>
+                  </div>
+                  <div class="bg-[#0e7484] text-white border-[3px] border-[#074752] py-1.5 px-0.5 shadow-[2px_2px_0_#5EEAD4] min-w-0 rounded-[4px]">
+                    <div id="cd-hours" class="font-pixel-en text-base sm:text-lg text-white leading-none">00</div>
+                    <div class="text-[11px] font-black text-[#E0F7F8] mt-1 leading-none">小時</div>
+                  </div>
+                  <div class="bg-[#0e7484] text-white border-[3px] border-[#074752] py-1.5 px-0.5 shadow-[2px_2px_0_#5EEAD4] min-w-0 rounded-[4px]">
+                    <div id="cd-minutes" class="font-pixel-en text-base sm:text-lg text-[#5EEAD4] leading-none">00</div>
+                    <div class="text-[11px] font-black text-[#E0F7F8] mt-1 leading-none">分鐘</div>
+                  </div>
+                  <div class="bg-[#0e7484] text-white border-[3px] border-[#074752] py-1.5 px-0.5 shadow-[2px_2px_0_#5EEAD4] min-w-0 rounded-[4px]">
+                    <div id="cd-seconds" class="font-pixel-en text-base sm:text-lg text-[#fbbf24] leading-none">00</div>
+                    <div class="text-[11px] font-black text-[#E0F7F8] mt-1 leading-none">秒</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- State B: Full-Bleed Party Time / Farewell Banner (Calibrated 1:1 Symmetrical Layout + Crisp Solid Hard Shadow) -->
+            <div id="party-time-banner" class="hidden banner-upper-1to1">
+              <div class="banner-headline-anchor">
+                <div id="party-banner-headline" class="font-pixel-en headline-party-active headline-en-compensated">
+                  It’s party time!
+                </div>
+              </div>
+              <div id="party-banner-subpill" class="banner-pill-anchor">
+                聖誕聯歡 BBQ 正式開始！
+              </div>
+            </div>
+          </div>
+
+          <!-- Lower Stage: Pixel Christmas Figures + Ground Strip (Seamlessly integrated into same card) -->
+          <div class="pt-0.5 relative overflow-hidden">
+            <div class="px-3 flex items-end justify-around relative z-10 pointer-events-none">
+              <!-- Elf -->
+              <svg class="w-6 h-6 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="2" width="6" height="2" fill="#16a34a"/>
+                <rect x="4" y="4" width="8" height="2" fill="#16a34a"/>
+                <rect x="5" y="6" width="6" height="3" fill="#fde68a"/>
+                <rect x="6" y="7" width="1" height="1" fill="#074752"/>
+                <rect x="9" y="7" width="1" height="1" fill="#074752"/>
+                <rect x="4" y="9" width="8" height="4" fill="#16a34a"/>
+                <rect x="5" y="13" width="2" height="2" fill="#074752"/>
+                <rect x="9" y="13" width="2" height="2" fill="#074752"/>
+              </svg>
+
+              <!-- Santa -->
+              <svg class="w-8 h-8 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="1" width="6" height="2" fill="#dc2626"/>
+                <rect x="4" y="3" width="8" height="1" fill="#FFFDF6"/>
+                <rect x="11" y="3" width="1" height="1" fill="#E5E7EB"/>
+                <rect x="5" y="4" width="6" height="3" fill="#fde68a"/>
+                <rect x="6" y="5" width="1" height="1" fill="#074752"/>
+                <rect x="9" y="5" width="1" height="1" fill="#074752"/>
+                <rect x="4" y="7" width="8" height="3" fill="#FFFDF6"/>
+                <rect x="4" y="9" width="8" height="1" fill="#E5E7EB"/>
+                <rect x="4" y="10" width="8" height="3" fill="#dc2626"/>
+                <rect x="4" y="11" width="8" height="1" fill="#074752"/>
+                <rect x="7" y="11" width="2" height="1" fill="#fbbf24"/>
+                <rect x="5" y="13" width="2" height="2" fill="#074752"/>
+                <rect x="9" y="13" width="2" height="2" fill="#074752"/>
+              </svg>
+
+              <!-- Christmas Tree -->
+              <svg class="w-9 h-9 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="1" width="4" height="2" fill="#dc2626"/>
+                <rect x="7" y="3" width="2" height="1" fill="#16a34a"/>
+                <rect x="5" y="4" width="6" height="2" fill="#16a34a"/>
+                <rect x="4" y="6" width="8" height="2" fill="#15803d"/>
+                <rect x="3" y="8" width="10" height="3" fill="#16a34a"/>
+                <rect x="6" y="5" width="1" height="1" fill="#fbbf24"/>
+                <rect x="9" y="7" width="1" height="1" fill="#dc2626"/>
+                <rect x="5" y="9" width="1" height="1" fill="#5EEAD4"/>
+                <rect x="10" y="9" width="1" height="1" fill="#fbbf24"/>
+                <rect x="7" y="11" width="2" height="3" fill="#b45309"/>
+                <rect x="2" y="11" width="3" height="3" fill="#fbbf24"/>
+                <rect x="3" y="11" width="1" height="3" fill="#dc2626"/>
+                <rect x="11" y="11" width="3" height="3" fill="#dc2626"/>
+                <rect x="12" y="11" width="1" height="3" fill="#fbbf24"/>
+              </svg>
+
+              <!-- Reindeer -->
+              <svg class="w-8 h-8 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="1" width="1" height="3" fill="#78350f"/>
+                <rect x="10" y="1" width="1" height="3" fill="#78350f"/>
+                <rect x="5" y="3" width="5" height="4" fill="#b45309"/>
+                <rect x="6" y="4" width="1" height="1" fill="#074752"/>
+                <rect x="9" y="5" width="2" height="1" fill="#dc2626"/>
+                <rect x="5" y="7" width="5" height="1" fill="#dc2626"/>
+                <rect x="4" y="8" width="7" height="4" fill="#b45309"/>
+                <rect x="4" y="12" width="1" height="3" fill="#78350f"/>
+                <rect x="10" y="12" width="1" height="3" fill="#78350f"/>
+              </svg>
+            </div>
+
+            <div class="bg-[#5EEAD4] border-t-2 border-[#074752] px-2.5 py-0.5 flex items-center justify-end">
+              <button type="button" onclick="switchView('edit-date')" class="text-[10px] font-black text-[#074752]/85 hover:text-[#074752] underline decoration-dotted leading-tight">
+                更改日期
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Party Details Card -->
+        <div class="pixel-box p-3.5 space-y-2 shrink-0">
+          <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-[#a5f3fc] pb-1.5">
+            <span class="text-xs font-black text-[#074752] flex items-center gap-1.5">
+              <svg class="w-4 h-4 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <rect x="7" y="2" width="2" height="1" fill="#dc2626"/>
+                <rect x="5" y="3" width="6" height="2" fill="#fbbf24"/>
+                <rect x="4" y="5" width="8" height="4" fill="#f59e0b"/>
+                <rect x="3" y="9" width="10" height="2" fill="#fbbf24"/>
+                <rect x="7" y="11" width="2" height="2" fill="#92400e"/>
+              </svg>
+              派對詳細資料
+            </span>
+            <span id="welcome-headcount-pill" class="bg-[#E0F7F8] border-2 border-[#074752] text-[#074752] text-[11px] font-black px-2 py-0.5 leading-tight shrink-0 rounded-[4px]">
+              蒲頭：0大0小
+            </span>
+          </div>
+
+          <div class="space-y-1.5 text-xs">
+            <div class="flex items-center gap-2 text-[#074752]">
+              <i class="fa-regular fa-calendar text-[#128292] w-4 text-center shrink-0"></i>
+              <span class="font-bold">日期：<span id="party-date-chip">2026年12月19日 (六)</span></span>
+            </div>
+
+            <div class="flex items-center gap-2 text-[#074752]">
+              <i class="fa-regular fa-clock text-[#128292] w-4 text-center shrink-0"></i>
+              <span class="font-bold">時間：<span id="party-time-chip">15:00</span> - 22:00</span>
+            </div>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=%E5%98%89%E6%B9%96%E5%B1%B1%E8%8D%8A+%E5%98%89%E6%B9%96%E6%9C%83%E6%89%80+%E5%A4%A9%E6%B0%B4%E5%9C%8D%E5%A4%A9%E6%B9%96%E8%B7%AF1%E8%99%9FP%E6%A8%93"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between gap-2 bg-[#E0F7F8] hover:bg-[#cffafe] border-2 border-[#074752] px-2.5 py-2 mt-1 transition-colors group rounded-[4px]"
+            >
+              <div class="flex items-start gap-2 min-w-0">
+                <i class="fa-solid fa-location-dot text-[#dc2626] mt-0.5 w-4 text-center shrink-0"></i>
+                <div class="leading-snug text-left">
+                  <div class="font-black text-[#074752] group-hover:text-[#128292]">嘉湖山莊 嘉湖會所</div>
+                  <div class="text-[11px] text-slate-600">天水圍天湖路1號P樓</div>
+                </div>
+              </div>
+              <div class="pixel-btn bg-[#128292] text-white text-[10px] font-black px-2.5 py-1.5 shrink-0 flex items-center gap-1">
+                <span>地圖</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== VIEW: 更改日期 ==================== -->
+      <section id="view-edit-date" class="view-section hidden flex-1 flex flex-col p-4">
+        <div class="flex items-center justify-between mb-4 shrink-0">
+          <h2 class="text-base font-black text-[#074752]">更改活動日期</h2>
+          <button type="button" onclick="switchView('welcome')" class="pixel-btn bg-[#E0F7F8] text-[#074752] text-xs font-black px-3 py-1.5">
+            ← 返回主頁
+          </button>
+        </div>
+
+        <div class="inner-scroll no-scrollbar flex-1 pb-2">
+          <div class="pixel-box p-4 space-y-4">
+            <div class="w-full overflow-hidden">
+              <label class="block text-xs font-black text-[#074752] mb-1.5">聯歡會開始日期及時間</label>
+              <div class="w-full overflow-hidden">
+                <input type="datetime-local" id="target-datetime-input" value="2026-12-19T15:00" class="pixel-input w-full max-w-full min-w-0 px-2.5 py-2 text-sm font-bold text-center" />
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button type="button" onclick="saveTargetDatetime()" class="flex-1 pixel-btn bg-[#128292] text-white font-black text-xs py-2.5">
+                儲存新日期
+              </button>
+              <button type="button" onclick="resetTargetDatetime()" class="pixel-btn bg-white text-[#074752] font-bold text-xs px-3 py-2.5">
+                重設 12/19
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 1: 點菜紙 ==================== -->
+      <section id="view-wish" class="view-section hidden flex-1 flex flex-col p-4 space-y-3">
+        <div class="flex items-center justify-between shrink-0">
+          <h2 class="text-base font-black text-[#074752] flex items-center gap-1.5">
+            <svg class="w-5 h-5 pixel-art-svg shrink-0" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <rect x="7" y="1" width="2" height="2" fill="#fbbf24"/>
+              <rect x="6" y="3" width="4" height="2" fill="#16a34a"/>
+              <rect x="4" y="5" width="8" height="3" fill="#15803d"/>
+              <rect x="3" y="8" width="10" height="3" fill="#16a34a"/>
+              <rect x="6" y="6" width="1" height="1" fill="#dc2626"/>
+              <rect x="10" y="9" width="1" height="1" fill="#fbbf24"/>
+              <rect x="6" y="11" width="4" height="3" fill="#92400e"/>
+            </svg>
+            <span>點菜紙</span>
+          </h2>
+        </div>
+
+        <div class="pixel-box p-3.5 shrink-0 space-y-2.5">
+          <div>
+            <label for="wish-assignee" class="block text-xs font-black text-[#074752] mb-1">邊個認頭？</label>
+            <select id="wish-assignee" class="w-full h-10 pixel-input px-3 text-xs sm:text-sm font-black text-[#074752]">
+              <option value="UNCLAIMED">等認頭</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="text-xs font-black text-[#074752] mb-1.5">按分類揀嘢（入面可揀多項或自己打字）：</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="openCategoryPicker('meat')" class="pixel-btn bg-[#E0F7F8] hover:bg-[#cffafe] text-[#074752] py-2 px-1 flex flex-col items-center justify-center gap-1">
+                <svg class="w-6 h-6 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="3" width="7" height="2" fill="#991b1b"/>
+                  <rect x="3" y="5" width="10" height="6" fill="#dc2626"/>
+                  <rect x="4" y="11" width="8" height="2" fill="#991b1b"/>
+                  <rect x="5" y="6" width="3" height="2" fill="#fca5a5"/>
+                  <rect x="9" y="7" width="2" height="2" fill="#FFFDF6"/>
+                </svg>
+                <span class="text-[11px] font-black leading-tight text-center">肉類</span>
+              </button>
+
+              <button type="button" onclick="openCategoryPicker('seafood')" class="pixel-btn bg-[#E0F7F8] hover:bg-[#cffafe] text-[#074752] py-2 px-1 flex flex-col items-center justify-center gap-1">
+                <svg class="w-6 h-6 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="3" width="5" height="2" fill="#f97316"/>
+                  <rect x="3" y="5" width="3" height="4" fill="#fb923c"/>
+                  <rect x="6" y="4" width="5" height="4" fill="#f97316"/>
+                  <rect x="9" y="8" width="4" height="3" fill="#ea580c"/>
+                  <rect x="6" y="10" width="4" height="2" fill="#f97316"/>
+                  <rect x="4" y="11" width="3" height="2" fill="#dc2626"/>
+                  <rect x="8" y="5" width="1" height="1" fill="#074752"/>
+                </svg>
+                <span class="text-[11px] font-black leading-tight text-center">海鮮</span>
+              </button>
+
+              <button type="button" onclick="openCategoryPicker('balls')" class="pixel-btn bg-[#E0F7F8] hover:bg-[#cffafe] text-[#074752] py-2 px-1 flex flex-col items-center justify-center gap-1">
+                <svg class="w-6 h-6 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="7" y="1" width="2" height="14" fill="#b45309"/>
+                  <rect x="5" y="2" width="6" height="3" fill="#fbbf24"/>
+                  <rect x="5" y="6" width="6" height="3" fill="#dc2626"/>
+                  <rect x="5" y="10" width="6" height="3" fill="#fde68a"/>
+                  <rect x="6" y="3" width="1" height="1" fill="#FFFDF6"/>
+                  <rect x="6" y="7" width="1" height="1" fill="#fca5a5"/>
+                </svg>
+                <span class="text-[11px] font-black leading-tight text-center">丸腸</span>
+              </button>
+
+              <button type="button" onclick="openCategoryPicker('veg')" class="pixel-btn bg-[#E0F7F8] hover:bg-[#cffafe] text-[#074752] py-2 px-1 flex flex-col items-center justify-center gap-1">
+                <svg class="w-6 h-6 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="2" width="4" height="8" fill="#fbbf24"/>
+                  <rect x="7" y="3" width="1" height="1" fill="#f59e0b"/>
+                  <rect x="8" y="5" width="1" height="1" fill="#f59e0b"/>
+                  <rect x="7" y="7" width="1" height="1" fill="#f59e0b"/>
+                  <rect x="4" y="6" width="2" height="5" fill="#16a34a"/>
+                  <rect x="10" y="6" width="2" height="5" fill="#16a34a"/>
+                  <rect x="5" y="10" width="6" height="3" fill="#15803d"/>
+                  <rect x="7" y="13" width="2" height="2" fill="#16a34a"/>
+                </svg>
+                <span class="text-[11px] font-black leading-tight text-center">蔬果</span>
+              </button>
+
+              <button type="button" onclick="openCategoryPicker('drinks')" class="pixel-btn bg-[#E0F7F8] hover:bg-[#cffafe] text-[#074752] py-2 px-1 flex flex-col items-center justify-center gap-1">
+                <svg class="w-6 h-6 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="2" width="4" height="2" fill="#074752"/>
+                  <rect x="5" y="4" width="6" height="10" fill="#128292"/>
+                  <rect x="6" y="5" width="4" height="3" fill="#5EEAD4"/>
+                  <rect x="5" y="8" width="6" height="3" fill="#fbbf24"/>
+                  <rect x="6" y="9" width="4" height="1" fill="#dc2626"/>
+                </svg>
+                <span class="text-[11px] font-black leading-tight text-center">飲品</span>
+              </button>
+
+              <button type="button" onclick="openCategoryPicker('misc')" class="pixel-btn bg-[#E0F7F8] hover:bg-[#cffafe] text-[#074752] py-2 px-1 flex flex-col items-center justify-center gap-1">
+                <svg class="w-6 h-6 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="4" width="10" height="9" fill="#94a3b8"/>
+                  <rect x="4" y="5" width="8" height="7" fill="#cbd5e1"/>
+                  <rect x="6" y="2" width="4" height="2" fill="#074752"/>
+                  <rect x="3" y="7" width="10" height="2" fill="#074752"/>
+                  <rect x="7" y="7" width="2" height="3" fill="#fbbf24"/>
+                </svg>
+                <span class="text-[11px] font-black leading-tight text-center">其他</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 最新心水 -->
+        <div class="pixel-box-soft p-3 flex-1 flex flex-col">
+          <div class="flex items-center justify-between mb-1.5 shrink-0">
+            <span class="text-xs font-black text-[#074752]">最新心水</span>
+          </div>
+          <div id="wish-recent-list" class="inner-scroll no-scrollbar flex-1 space-y-1.5 pb-2">
+            <div class="text-xs text-slate-500 text-center py-6 font-bold">暫時未有心水，個個都一般貨色！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: 辦貨單 / 認頭柯打 ==================== -->
+      <section id="view-shopping" class="view-section hidden flex-1 flex flex-col p-3.5 space-y-2.5">
+        <!-- Aligned 4-column grid header so 認頭柯打 matches exact width & right edge of 起貨(0) below -->
+        <div class="grid grid-cols-4 items-center gap-1.5 shrink-0">
+          <div class="col-span-3 flex items-baseline gap-1.5 min-w-0 pr-1">
+            <h2 id="shopping-main-title" class="text-base font-black text-[#074752] shrink-0">辦貨單</h2>
+            <span id="shopping-subtitle-hint" class="text-[11px] font-bold text-[#128292] truncate">(輕按項目可刪除)</span>
+          </div>
+          <div class="col-span-1 flex items-center justify-end min-w-0">
+            <button type="button" id="my-orders-toggle-btn" onclick="toggleMyOrdersFilter()" class="w-full h-10 pixel-btn bg-[#fbbf24] text-[#074752] text-[11px] font-black px-1 inline-flex items-center justify-center text-center leading-none whitespace-nowrap" title="只睇自己名下認頭柯打">
+              認頭柯打
+            </button>
+          </div>
+        </div>
+
+        <!-- Action group when inside 認頭柯打 / 堂口柯打 (floats right aligned with outer frame, no left scope box) -->
+        <div id="my-orders-action-bar" class="hidden flex items-center justify-end gap-2 shrink-0 -mt-1">
+          <div id="my-orders-action-group" class="flex items-center justify-end gap-1.5 shrink-0">
+            <button type="button" id="party-orders-toggle-btn" onclick="togglePartyOrdersMode()" class="w-[74px] h-9 pixel-btn bg-[#E0F7F8] text-[#074752] text-[11px] font-black px-1 inline-flex items-center justify-center text-center leading-none whitespace-nowrap truncate" title="切換堂口柯打">
+              全堂
+            </button>
+            <button type="button" id="my-orders-back-btn" onclick="handleMyOrdersBack()" class="w-[64px] h-9 pixel-btn bg-[#dc2626] text-white text-base font-black px-1 inline-flex items-center justify-center text-center leading-none whitespace-nowrap" title="返回辦貨單">
+              &#x21A9;&#xFE0E;
+            </button>
+          </div>
+        </div>
+
+        <div id="shopping-status-tabs" class="grid grid-cols-4 gap-1.5 shrink-0">
+          <button type="button" onclick="setShoppingFilter('ALL')" data-sfilter="ALL" class="sfilter-btn w-full h-10 pixel-btn bg-[#128292] text-white text-[11px] font-black px-1 inline-flex items-center justify-center text-center leading-none whitespace-nowrap">
+            全部(<span id="sc-all">0</span>)
+          </button>
+          <button type="button" onclick="setShoppingFilter('懸空')" data-sfilter="懸空" class="sfilter-btn w-full h-10 pixel-btn bg-red-50 text-[#dc2626] text-[11px] font-black px-1 inline-flex items-center justify-center text-center leading-none whitespace-nowrap">
+            懸空(<span id="sc-unbought">0</span>)
+          </button>
+          <button type="button" onclick="setShoppingFilter('認頭')" data-sfilter="認頭" class="sfilter-btn w-full h-10 pixel-btn bg-[#E0F7F8] text-[#074752] text-[11px] font-black px-1 inline-flex items-center justify-center text-center leading-none whitespace-nowrap">
+            認頭(<span id="sc-claimed">0</span>)
+          </button>
+          <button type="button" onclick="setShoppingFilter('起貨')" data-sfilter="起貨" class="sfilter-btn w-full h-10 pixel-btn bg-emerald-50 text-[#16a34a] text-[11px] font-black px-1 inline-flex items-center justify-center text-center leading-none whitespace-nowrap">
+            起貨(<span id="sc-bought">0</span>)
+          </button>
+        </div>
+
+        <div id="shopping-category-bar" class="flex items-center gap-1 w-full shrink-0">
+          <button type="button" onclick="setCategoryFilter('ALL')" data-cfilter="ALL" class="cfilter-btn flex-auto min-w-0 h-8 border-2 border-[#074752] bg-[#074752] text-white text-[11px] sm:text-xs font-bold px-2 rounded-[4px] inline-flex items-center justify-center text-center leading-none whitespace-nowrap">
+            全部分類
+          </button>
+          <button type="button" onclick="setCategoryFilter('meat')" data-cfilter="meat" class="cfilter-btn flex-auto min-w-0 h-8 border-2 border-[#074752] bg-white text-[#074752] text-[11px] sm:text-xs font-bold px-1.5 rounded-[4px] inline-flex items-center justify-center text-center leading-none whitespace-nowrap">
+            肉類
+          </button>
+          <button type="button" onclick="setCategoryFilter('seafood')" data-cfilter="seafood" class="cfilter-btn flex-auto min-w-0 h-8 border-2 border-[#074752] bg-white text-[#074752] text-[11px] sm:text-xs font-bold px-1.5 rounded-[4px] inline-flex items-center justify-center text-center leading-none whitespace-nowrap">
+            海鮮
+          </button>
+          <button type="button" onclick="setCategoryFilter('balls')" data-cfilter="balls" class="cfilter-btn flex-auto min-w-0 h-8 border-2 border-[#074752] bg-white text-[#074752] text-[11px] sm:text-xs font-bold px-1.5 rounded-[4px] inline-flex items-center justify-center text-center leading-none whitespace-nowrap">
+            丸腸
+          </button>
+          <button type="button" onclick="setCategoryFilter('veg')" data-cfilter="veg" class="cfilter-btn flex-auto min-w-0 h-8 border-2 border-[#074752] bg-white text-[#074752] text-[11px] sm:text-xs font-bold px-1.5 rounded-[4px] inline-flex items-center justify-center text-center leading-none whitespace-nowrap">
+            蔬果
+          </button>
+          <button type="button" onclick="setCategoryFilter('drinks')" data-cfilter="drinks" class="cfilter-btn flex-auto min-w-0 h-8 border-2 border-[#074752] bg-white text-[#074752] text-[11px] sm:text-xs font-bold px-1.5 rounded-[4px] inline-flex items-center justify-center text-center leading-none whitespace-nowrap">
+            飲品
+          </button>
+          <button type="button" onclick="setCategoryFilter('misc')" data-cfilter="misc" class="cfilter-btn flex-auto min-w-0 h-8 border-2 border-[#074752] bg-white text-[#074752] text-[11px] sm:text-xs font-bold px-1.5 rounded-[4px] inline-flex items-center justify-center text-center leading-none whitespace-nowrap">
+            其他
+          </button>
+        </div>
+
+        <div class="pixel-box flex-1 flex flex-col">
+          <div id="shopping-items-list" class="inner-scroll flex-1 divide-y-2 divide-[#a5f3fc] pb-2">
+            <div class="text-xs text-slate-500 text-center py-6 font-bold">成班兄弟等緊你開工，難做嘅唔好做囉！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: 入數 (交低張底單先) ==================== -->
+      <section id="view-receipts" class="view-section hidden flex-1 flex flex-col p-4 space-y-3">
+        <div class="flex items-center justify-between shrink-0">
+          <h2 class="text-base font-black text-[#074752]">交低張底單先</h2>
+          <span class="text-[11px] font-bold text-[#128292]">唔使逐粒食物計</span>
+        </div>
+
+        <div id="receipts-inner-scroll" class="inner-scroll no-scrollbar flex-1 space-y-3 pb-2">
+          <div class="pixel-box-soft p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-black text-[#074752]">有冇底單過目？</div>
+                <div id="receipt-ocr-status" class="hidden text-[10px] font-bold text-[#128292] mt-0.5">
+                  <i class="fa-solid fa-spinner fa-spin mr-1"></i>AI 正在讀取單據店名及實付銀碼...
+                </div>
+              </div>
+              <button type="button" onclick="triggerReceiptPhotoPick()" class="pixel-btn bg-[#128292] text-white font-black text-xs px-3 py-2 cursor-pointer shrink-0 flex items-center gap-1.5">
+                <i class="fa-solid fa-camera"></i>
+                <span>刮返張單</span>
+              </button>
+              <input type="file" id="receipt-photo-input" accept="image/*" class="hidden" onchange="onReceiptPhotoSelected(event)" />
+            </div>
+
+            <div id="receipt-photo-preview" onclick="previewPendingReceiptPhoto()" class="hidden bg-white border-2 border-[#074752] p-2 flex items-center justify-between gap-2 cursor-pointer hover:bg-[#E0F7F8]/50 transition-colors rounded-[4px]">
+              <div class="flex items-center gap-2 min-w-0">
+                <img id="receipt-thumb-img" src="" alt="收據預覽" class="w-11 h-11 object-cover border-2 border-[#074752] shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-xs font-black text-[#074752] truncate">收到你張底單</div>
+                  <div class="text-[10px] font-bold text-[#128292]">輕按放大對銀碼</div>
+                </div>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); clearReceiptPhoto()" class="w-6 h-6 text-[#dc2626] hover:text-[#991b1b] font-black text-base leading-none flex items-center justify-center shrink-0" aria-label="移除相片">×</button>
+            </div>
+          </div>
+
+          <!-- 1:1 Square Four-Box Grid ("入數") -->
+          <div class="pixel-box p-3.5 space-y-3">
+            <div id="receipt-unregistered-banner" class="hidden bg-[#fef3c7] border-2 border-[#074752] px-3 py-2 flex items-center justify-between gap-2 rounded-[4px]">
+              <span class="text-xs font-black text-[#dc2626]">呢度冇人識你呀！</span>
+              <button type="button" onclick="openIdentityModal()" class="pixel-btn bg-[#fbbf24] text-[#074752] text-xs font-black px-2.5 py-1 shrink-0">
+                → 響朵！
+              </button>
+            </div>
+
+            <form id="receipt-form" class="space-y-3 relative" novalidate>
+              <div id="receipt-form-lock-shield" onclick="handleLockedReceiptFormTap()" class="hidden absolute inset-0 z-20 cursor-not-allowed"></div>
+
+              <div class="grid grid-cols-2 gap-2.5 items-start">
+                <div>
+                  <label class="block text-xs font-black text-[#074752] mb-1 leading-tight">邊個墊數 *</label>
+                  <select id="receipt-payer-select" onchange="onReceiptPayerChange()" class="w-full h-10 box-border pixel-input px-2 text-xs font-bold leading-normal">
+                    <option value="">-- 揀墊數人 --</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-black text-[#074752] mb-1 leading-tight">歸入邊堂 *</label>
+                  <select id="receipt-party-select" disabled class="w-full h-10 box-border pixel-input px-2 text-xs font-bold leading-normal bg-[#E0F7F8]/70 text-[#074752] cursor-not-allowed">
+                    <option value="">-- 自動跟隨 --</option>
+                  </select>
+                  <div class="text-[10px] font-bold text-slate-400 mt-1 leading-tight whitespace-nowrap">如需更改請到流水簿執數</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 items-start">
+                <div>
+                  <label class="block text-xs font-black text-[#074752] mb-1 leading-tight">金額 ($) *</label>
+                  <div class="relative flex items-center h-10">
+                    <input type="number" id="receipt-amount-input" step="0.1" min="0.1" placeholder="0.0" oninput="syncReceiptClearBtns()" class="w-full h-10 box-border appearance-none pixel-input pl-2 pr-6 text-xs font-black leading-normal" />
+                    <button type="button" id="clear-receipt-amount-btn" onclick="clearReceiptField('receipt-amount-input')" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#dc2626] hover:text-[#991b1b] font-black text-sm leading-none flex items-center justify-center" aria-label="清除銀碼">×</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-black text-[#074752] mb-1 leading-tight">備註 *</label>
+                  <div class="relative flex items-center h-10">
+                    <input type="text" id="receipt-note-input" placeholder="例：商戶名稱/貨品種類" oninput="syncReceiptClearBtns()" class="w-full h-10 box-border appearance-none pixel-input pl-2 pr-6 text-xs font-bold leading-normal" />
+                    <button type="button" id="clear-receipt-note-btn" onclick="clearReceiptField('receipt-note-input')" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#dc2626] hover:text-[#991b1b] font-black text-sm leading-none flex items-center justify-center" aria-label="清除備註">×</button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full pixel-btn bg-[#dc2626] text-white font-black text-sm py-2.5">
+                入落數簿
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: 賬房 ==================== -->
+      <section id="view-summary" class="view-section hidden flex-1 flex flex-col p-4 space-y-2.5">
+        <div class="grid grid-cols-3 gap-2 text-center shrink-0">
+          <div class="pixel-box-soft py-2 px-1 min-w-0">
+            <div class="text-[10px] font-black text-[#074752] truncate">大朋友</div>
+            <div class="text-base font-black text-[#074752] mt-1 tabular-nums leading-tight"><span id="sum-adults">0</span></div>
+          </div>
+          <div class="pixel-box py-2 px-1 min-w-0">
+            <div class="text-[10px] font-black text-[#074752] truncate">皮費</div>
+            <div class="text-base font-black text-[#dc2626] mt-1 tabular-nums leading-tight truncate">$<span id="sum-total">0</span></div>
+          </div>
+          <div class="pixel-box-soft py-2 px-1 min-w-0">
+            <div class="text-[10px] font-black text-[#074752] truncate">人頭數</div>
+            <div class="text-base font-black text-[#16a34a] mt-1 tabular-nums leading-tight truncate">$<span id="sum-per-adult">0</span></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 shrink-0">
+          <button type="button" onclick="switchSummaryTab('settlement')" data-sumtab="settlement" class="sumtab-btn pixel-btn bg-[#128292] text-white text-xs font-black py-1.5">
+            流水簿
+          </button>
+          <button type="button" onclick="switchSummaryTab('parties')" data-sumtab="parties" class="sumtab-btn pixel-btn bg-white text-[#074752] text-xs font-black py-1.5">
+            堂口拆賬
+          </button>
+          <button type="button" onclick="switchSummaryTab('receipts')" data-sumtab="receipts" class="sumtab-btn pixel-btn bg-white text-[#074752] text-xs font-black py-1.5">
+            皮費底單
+          </button>
+        </div>
+
+        <!-- 子分頁 1: 流水簿 -->
+        <div id="sumtab-settlement" class="sumtab-panel inner-scroll no-scrollbar flex-1 space-y-2.5 pb-2">
+          <div class="pixel-box overflow-hidden divide-y divide-dashed divide-[#E0F7F8]" id="settlement-items-by-party"></div>
+        </div>
+
+        <!-- 子分頁 2: 堂口拆賬 -->
+        <div id="sumtab-parties" class="sumtab-panel hidden inner-scroll no-scrollbar flex-1 space-y-2.5 pb-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-[#074752]">各堂人馬及分攤明細</span>
+            <button type="button" onclick="openSettlementModal()" class="pixel-btn bg-[#fbbf24] text-[#074752] text-xs font-black px-3 py-1.5 inline-flex items-center justify-center shrink-0">
+              <i class="fa-regular fa-copy mr-1"></i>核對大數
+            </button>
+          </div>
+          <div id="parties-manage-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 子分頁 3: 皮費底單 -->
+        <div id="sumtab-receipts" class="sumtab-panel hidden inner-scroll no-scrollbar flex-1 pb-2">
+          <div class="pixel-box overflow-hidden divide-y divide-[#a5f3fc]" id="all-receipts-list">
+            <div class="text-xs text-slate-400 text-center py-6 font-bold">暫時未有數揸手，數簿白紙一張！</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== STICKY BOTTOM NAVIGATION BAR (HIDDEN ON KEYBOARD) ==================== -->
+    <nav id="bottom-nav-bar" class="bottom-nav sticky bottom-0 mt-auto shrink-0 px-1.5 py-2 grid grid-cols-5 items-center gap-0.5 z-20 text-white">
+      <button type="button" onclick="switchView('wish')" data-nav="wish" class="nav-btn flex flex-col items-center justify-center py-1 px-0.5">
+        <svg class="w-6 h-6 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="2" width="1" height="2" fill="#fbbf24"/>
+          <rect x="9" y="2" width="1" height="2" fill="#fbbf24"/>
+          <rect x="2" y="4" width="12" height="2" fill="#dc2626"/>
+          <rect x="7" y="4" width="2" height="2" fill="#fbbf24"/>
+          <rect x="3" y="6" width="10" height="8" fill="#ef4444"/>
+          <rect x="7" y="6" width="2" height="8" fill="#fbbf24"/>
+          <rect x="3" y="9" width="10" height="2" fill="#fbbf24"/>
+        </svg>
+        <span class="text-[10px] font-bold mt-0.5 leading-tight">點菜紙</span>
+      </button>
+
+      <button type="button" onclick="switchView('shopping')" data-nav="shopping" class="nav-btn flex flex-col items-center justify-center py-1 px-0.5 relative">
+        <span id="nav-unbought-badge" class="hidden absolute top-0 right-1.5 bg-[#dc2626] text-white border border-white text-[9px] font-black px-1 leading-tight rounded-[2px]">0</span>
+        <svg class="w-6 h-6 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="2" width="10" height="12" fill="#FFFDF6" stroke="#074752"/>
+          <rect x="5" y="1" width="6" height="2" fill="#fbbf24"/>
+          <rect x="5" y="5" width="1" height="1" fill="#16a34a"/>
+          <rect x="7" y="5" width="4" height="1" fill="#074752"/>
+          <rect x="5" y="8" width="1" height="1" fill="#dc2626"/>
+          <rect x="7" y="8" width="4" height="1" fill="#074752"/>
+          <rect x="5" y="11" width="1" height="1" fill="#128292"/>
+          <rect x="7" y="11" width="3" height="1" fill="#074752"/>
+        </svg>
+        <span class="text-[10px] font-bold mt-0.5 leading-tight">辦貨單</span>
+      </button>
+
+      <!-- Center Home button -->
+      <button type="button" onclick="switchView('welcome')" data-nav="welcome" class="nav-btn flex items-center justify-center" aria-label="主頁">
+        <div class="bg-[#E0F7F8] border-[3px] border-[#074752] shadow-[2.5px_2.5px_0_#5EEAD4] p-1.5 rounded-[6px]">
+          <svg class="w-7 h-7 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect x="11" y="1" width="2" height="3" fill="#b45309"/>
+            <rect x="7" y="2" width="2" height="1" fill="#dc2626"/>
+            <rect x="5" y="3" width="6" height="1" fill="#dc2626"/>
+            <rect x="3" y="4" width="10" height="2" fill="#dc2626"/>
+            <rect x="2" y="6" width="12" height="1" fill="#991b1b"/>
+            <rect x="3" y="7" width="10" height="7" fill="#fef08a"/>
+            <rect x="3" y="7" width="1" height="7" fill="#fde047"/>
+            <rect x="12" y="7" width="1" height="7" fill="#fde047"/>
+            <rect x="4" y="9" width="2" height="2" fill="#fbbf24"/>
+            <rect x="10" y="9" width="2" height="2" fill="#fbbf24"/>
+            <rect x="7" y="9" width="2" height="5" fill="#128292"/>
+            <rect x="7" y="7" width="2" height="1" fill="#16a34a"/>
+          </svg>
+        </div>
+      </button>
+
+      <button type="button" onclick="switchView('receipts')" data-nav="receipts" class="nav-btn flex flex-col items-center justify-center py-1 px-0.5">
+        <svg class="w-6 h-6 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="3" width="6" height="2" fill="#074752"/>
+          <rect x="2" y="5" width="12" height="8" fill="#FFFDF6" stroke="#074752"/>
+          <rect x="6" y="7" width="4" height="4" fill="#128292"/>
+          <rect x="7" y="8" width="2" height="2" fill="#5EEAD4"/>
+          <rect x="11" y="6" width="2" height="2" fill="#fbbf24"/>
+        </svg>
+        <span class="text-[10px] font-bold mt-0.5 leading-tight">入數</span>
+      </button>
+
+      <button type="button" onclick="switchView('summary')" data-nav="summary" class="nav-btn flex flex-col items-center justify-center py-1 px-0.5">
+        <svg class="w-6 h-6 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="2" width="6" height="12" fill="#fbbf24"/>
+          <rect x="3" y="4" width="10" height="8" fill="#f59e0b"/>
+          <rect x="5" y="4" width="6" height="8" fill="#fef08a"/>
+          <rect x="7" y="5" width="2" height="6" fill="#b45309"/>
+        </svg>
+        <span class="text-[10px] font-bold mt-0.5 leading-tight">賬房</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ==================== IDENTITY / ACCOUNT MODAL ==================== -->
+  <div id="identity-modal" class="fixed inset-0 bg-black/65 z-50 hidden flex items-center justify-center p-4">
+    <div id="identity-modal-card" class="pixel-box max-w-sm w-full p-4 space-y-3 max-h-[88vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b-2 border-[#074752] pb-2">
+        <h3 id="identity-modal-title" class="text-sm font-black text-[#074752]">未請教！</h3>
+        <button type="button" onclick="closeIdentityModal()" class="text-xs font-black text-slate-500 hover:text-[#074752] px-2 py-0.5">✕</button>
+      </div>
+
+      <form id="identity-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-black text-[#074752] mb-1">1. 你邊度㗎？ *</label>
+          <input type="text" id="identity-name-input" required placeholder="例子：神仙B" class="w-full pixel-input px-3 py-2 text-sm font-bold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-black text-[#074752] mb-1.5">2. 揀隻專屬聖誕公仔（點擊揀選）</label>
+          <div id="identity-icon-grid" class="grid grid-cols-4 gap-2"></div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-black text-[#074752]">3. 邊個堂口㗎？ *</label>
+          </div>
+          <div id="identity-party-picks" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <div id="identity-headcount-box" class="hidden bg-[#E0F7F8] border-2 border-[#074752] px-2.5 py-2 space-y-1 rounded-[4px]">
+          <div class="flex items-center justify-between text-[10px] font-black text-[#128292]">
+            <span id="modal-party-headcount-label">此堂點齊人馬（直接填堂口總數，以免重複）：</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs font-black text-[#074752]">
+            <div class="flex items-center gap-1">
+              <span>大朋友</span>
+              <button type="button" onclick="adjustModalHeadcount('adults', -1)" class="w-6 h-6 border-[1.5px] border-[#074752] bg-white font-black flex items-center justify-center rounded-[3px]">-</button>
+              <span id="modal-adults-val" class="w-4 text-center tabular-nums">0</span>
+              <button type="button" onclick="adjustModalHeadcount('adults', 1)" class="w-6 h-6 border-[1.5px] border-[#074752] bg-[#fbbf24] font-black flex items-center justify-center rounded-[3px]">+</button>
+            </div>
+            <span class="text-[#128292]/50">|</span>
+            <div class="flex items-center gap-1">
+              <span>小朋友</span>
+              <button type="button" onclick="adjustModalHeadcount('kids', -1)" class="w-6 h-6 border-[1.5px] border-[#074752] bg-white font-black flex items-center justify-center rounded-[3px]">-</button>
+              <span id="modal-kids-val" class="w-4 text-center tabular-nums">0</span>
+              <button type="button" onclick="adjustModalHeadcount('kids', 1)" class="w-6 h-6 border-[1.5px] border-[#074752] bg-[#fbbf24] font-black flex items-center justify-center rounded-[3px]">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom row: Optical-centered fixed dual buttons -->
+        <div class="grid grid-cols-3 gap-2 pt-0.5">
+          <button type="submit" id="identity-submit-btn" class="col-span-2 pixel-btn bg-[#fbbf24] text-[#074752] font-black text-sm py-2.5 px-2 inline-flex items-center justify-center text-center whitespace-nowrap">
+            <span>燒張黃紙<span class="inline-block -mr-1.5">！</span></span>
+          </button>
+
+          <div id="reclaim-identity-slot" class="relative col-span-1">
+            <div class="pixel-btn w-full h-full bg-[#E0F7F8] text-[#074752] font-black text-sm py-2.5 px-1 inline-flex items-center justify-center text-center whitespace-nowrap pointer-events-none">
+              <span>響你全朵<span class="inline-block -mr-1.5">？</span></span>
+            </div>
+            <select id="reclaim-user-select" aria-label="堂口名冊" onchange="reclaimExistingUser(this.value)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+              <option value="">堂口名冊</option>
+              <option value="" disabled>呢度冇人識你呀！</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="wipe-identity-row" class="hidden text-center pt-1">
+          <button type="button" onclick="openWipeConfirmModal()" class="text-[10px] font-bold text-slate-400 hover:text-[#dc2626] underline decoration-dotted px-2 py-0.5">
+            洗底重新做人
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== WIPE CONFIRMATION MODAL ==================== -->
+  <div id="wipe-confirm-modal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4">
+    <div class="pixel-box max-w-xs w-full p-4 space-y-3 text-center" onclick="event.stopPropagation()">
+      <div class="text-sm font-black text-[#dc2626] leading-relaxed">
+        確定要洗底上岸？入堂紀錄會即刻銷毀！
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="executeWipeIdentity()" class="flex-1 pixel-btn bg-[#dc2626] text-white font-black text-xs py-2.5">
+          確定銷毀
+        </button>
+        <button type="button" onclick="closeWipeConfirmModal()" class="flex-1 pixel-btn bg-white text-[#074752] font-black text-xs py-2.5">
+          取消
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT RECEIPT MODAL (VERTICALLY CENTERED + SYMMETRICAL 10PX ✕) ==================== -->
+  <div id="edit-receipt-modal" class="fixed inset-0 bg-black/65 z-50 hidden flex items-center justify-center p-4">
+    <div id="edit-receipt-modal-card" class="pixel-box max-w-sm w-full p-4 space-y-3 max-h-[82dvh] overflow-y-auto pb-5" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b-2 border-[#074752] pb-2">
+        <h3 class="text-sm font-black text-[#074752]">執正認頭人/堂口</h3>
+        <button type="button" onclick="closeEditReceiptModal()" class="text-xs font-black text-slate-500 hover:text-[#074752] px-2 py-0.5">✕</button>
+      </div>
+
+      <!-- Receipt Status & Upload/Zoom Bar -->
+      <div id="edit-receipt-photo-bar" class="pixel-box-soft py-2.5 pl-2.5 pr-0 flex items-center justify-between gap-2.5">
+        <div id="edit-receipt-has-photo" onclick="previewEditingReceiptPhoto()" class="hidden flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer group">
+          <img id="edit-receipt-thumb-img" src="" alt="收據縮圖" class="w-14 h-12 object-cover border-2 border-[#074752] shrink-0 rounded-[4px]" />
+          <div class="min-w-0">
+            <div class="text-xs font-black text-[#074752] group-hover:text-[#128292] truncate">落簿底單</div>
+            <div class="text-[10px] font-bold text-[#128292]">輕按放大對銀碼</div>
+          </div>
+        </div>
+
+        <div id="edit-receipt-no-photo" class="flex items-center gap-2.5 min-w-0 flex-1 pr-2.5">
+          <span class="w-14 h-12 text-xs font-black bg-slate-100 text-slate-500 border-2 border-slate-300 rounded-[4px] shrink-0 inline-flex items-center justify-center text-center leading-none">冇單</span>
+          <span class="text-xs font-bold text-slate-500 truncate">未有你張單喎</span>
+        </div>
+
+        <div id="edit-receipt-photo-actions" class="flex items-center shrink-0 pr-2.5">
+          <button type="button" id="edit-receipt-photo-btn" onclick="triggerEditReceiptPhotoPick()" class="pixel-btn bg-[#128292] text-white text-[11px] font-black px-2.5 py-2 shrink-0 inline-flex items-center gap-1">
+            <i class="fa-solid fa-camera text-[10px]"></i>
+            <span id="edit-receipt-photo-btn-text">補單</span>
+          </button>
+          <button type="button" id="edit-receipt-remove-photo-btn" onclick="removeEditReceiptPhoto()" class="hidden w-auto px-2.5 h-7 text-[#dc2626] hover:text-[#991b1b] font-black text-base leading-none flex items-center justify-center shrink-0" aria-label="移除底單" title="移除底單">✕</button>
+        </div>
+        <input type="file" id="edit-receipt-photo-input" accept="image/*" class="hidden" onchange="onEditReceiptPhotoSelected(event)" />
+      </div>
+
+      <form id="edit-receipt-form" class="space-y-3">
+        <input type="hidden" id="edit-receipt-id" />
+
+        <div class="grid grid-cols-2 gap-2.5 items-start">
+          <div>
+            <label class="block text-xs font-black text-[#074752] mb-1 leading-tight">邊個墊數 *</label>
+            <select id="edit-receipt-payer" onchange="onEditReceiptPayerChange()" required class="w-full h-10 box-border pixel-input px-2 text-xs font-bold leading-normal"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-black text-[#074752] mb-1 leading-tight">歸入邊堂 *</label>
+            <select id="edit-receipt-party" required class="w-full h-10 box-border pixel-input px-2 text-xs font-bold leading-normal"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 items-start">
+          <div>
+            <label class="block text-xs font-black text-[#074752] mb-1 leading-tight">金額 ($) *</label>
+            <input type="number" id="edit-receipt-amount" step="0.1" min="0.1" required class="w-full h-10 box-border appearance-none pixel-input px-2.5 text-xs font-black leading-normal" />
+          </div>
+          <div>
+            <label class="block text-xs font-black text-[#074752] mb-1 leading-tight">備註 *</label>
+            <input type="text" id="edit-receipt-note" required class="w-full h-10 box-border appearance-none pixel-input px-2.5 text-xs font-bold leading-normal" />
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="submit" class="flex-1 pixel-btn bg-[#dc2626] text-white font-black text-xs py-2.5">
+            執正筆數
+          </button>
+          <button type="button" onclick="closeEditReceiptModal()" class="pixel-btn bg-white text-[#074752] font-black text-xs px-4 py-2.5">
+            由佢
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CATEGORY MULTI-SELECT MODAL ==================== -->
+  <div id="category-picker-modal" class="fixed inset-0 bg-black/65 z-50 hidden flex items-center justify-center p-4">
+    <div class="pixel-box max-w-sm w-full p-4 space-y-3 max-h-[85vh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b-2 border-[#074752] pb-2 shrink-0">
+        <h3 id="category-picker-title" class="text-sm font-black text-[#074752]">揀選分類</h3>
+        <button type="button" onclick="closeCategoryPicker()" class="text-xs font-black text-slate-500 hover:text-[#074752] px-2 py-0.5">✕</button>
+      </div>
+
+      <div id="category-picker-items" class="inner-scroll no-scrollbar flex-1 min-h-0 grid grid-cols-3 gap-2 pt-2.5 pb-2"></div>
+
+      <div>
+        <label for="category-custom-input" class="block text-xs font-black text-[#074752] mb-1">自訂補充（空格或逗號分隔）</label>
+        <input type="text" id="category-custom-input" placeholder="例：牛肋條、煙肉" class="w-full pixel-input px-2.5 py-2 text-xs font-bold" />
+      </div>
+
+      <button type="button" id="category-confirm-btn" onclick="confirmCategorySelection()" class="w-full pixel-btn bg-[#fbbf24] text-[#074752] font-black text-xs sm:text-sm py-2.5 shrink-0">
+        落柯打
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== SETTLEMENT COPY MODAL ==================== -->
+  <div id="settlement-modal" class="fixed inset-0 bg-black/65 z-50 hidden flex items-center justify-center p-4" onclick="closeSettlementModal()">
+    <div class="pixel-box max-w-sm w-full p-4 space-y-3 max-h-[85vh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b-2 border-[#074752] pb-2 shrink-0">
+        <h3 class="text-sm font-black text-[#074752]">堂口拆賬摘要</h3>
+        <button type="button" onclick="closeSettlementModal()" class="text-xs font-black text-slate-500 hover:text-[#074752] px-2 py-0.5">✕</button>
+      </div>
+
+      <pre id="settlement-modal-text" class="inner-scroll flex-1 min-h-0 bg-[#E0F7F8]/70 border-2 border-[#074752] p-3 text-xs font-bold text-[#074752] whitespace-pre-wrap leading-relaxed select-text rounded-[4px]"></pre>
+
+      <div class="shrink-0">
+        <button type="button" onclick="copySettlementFromModal()" class="w-full pixel-btn bg-[#fbbf24] text-[#074752] font-black text-xs py-2.5">
+          抄數磅水！
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RECEIPT PHOTO ZOOM MODAL (SIMPLE BORDERLESS ✕) ==================== -->
+  <div id="photo-modal" class="fixed inset-0 bg-black/80 z-[60] hidden flex items-center justify-center p-4" onclick="closePhotoModal()">
+    <div class="pixel-box max-w-sm w-full p-3 space-y-2" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-2">
+        <div id="photo-modal-title" class="text-xs font-black text-[#074752] truncate">收據相片</div>
+        <button type="button" onclick="closePhotoModal()" class="text-xs font-black text-slate-500 hover:text-[#074752] px-2 py-0.5 shrink-0" aria-label="關閉">✕</button>
+      </div>
+      <div class="bg-slate-950 border-2 border-[#074752] p-1 max-h-[72vh] overflow-y-auto block">
+        <img id="photo-modal-img" src="" alt="收據大圖" class="w-full h-auto object-contain block mx-auto" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CENTERED TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[92vw] bg-[#074752] text-[#E0F7F8] border-2 border-[#5EEAD4] text-xs font-black px-6 py-2.5 z-[70] transition-opacity duration-200 opacity-0 pointer-events-none text-center whitespace-nowrap shadow-lg rounded-[6px]"><span id="toast-message">已完成</span></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getDatabase, ref, onValue, set, update, remove, get } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const RTDB_URL = "https://xmasbbq2026-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const DEFAULT_TARGET_DATE = "2026-12-19T15:00";
+
+    // In-memory fallback so Preview works seamlessly even when sandboxed storage is restricted
+    const memoryStorage = new Map();
+    const safeStorage = {
+      get(key) {
+        try { return window.localStorage.getItem(key); } catch { return memoryStorage.get(key) ?? null; }
+      },
+      set(key, val) {
+        memoryStorage.set(key, val);
+        try { window.localStorage.setItem(key, val); } catch {}
+      },
+      remove(key) {
+        memoryStorage.delete(key);
+        try { window.localStorage.removeItem(key); } catch {}
+      }
+    };
+
+    function resolveAiApiKey() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlKey = params.get("key") || params.get("apiKey");
+        if (urlKey && urlKey.trim()) {
+          const clean = urlKey.trim();
+          safeStorage.set("xmas2026_ai_key", clean);
+          params.delete("key");
+          params.delete("apiKey");
+          const nextSearch = params.toString();
+          const nextUrl = `${window.location.pathname}${nextSearch ? "?" + nextSearch : ""}${window.location.hash}`;
+          window.history.replaceState({}, "", nextUrl);
+          return clean;
+        }
+      } catch {}
+      return safeStorage.get("xmas2026_ai_key") || safeStorage.get("xmas2026_gemini_key") || "";
+    }
+
+    const PIXEL_ICONS = [
+      {
+        id: "tree",
+        svg: `<svg class="w-8 h-8 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="1" width="2" height="2" fill="#fbbf24"/><rect x="6" y="3" width="4" height="2" fill="#16a34a"/><rect x="4" y="5" width="8" height="3" fill="#15803d"/><rect x="3" y="8" width="10" height="3" fill="#16a34a"/><rect x="6" y="6" width="1" height="1" fill="#dc2626"/><rect x="10" y="9" width="1" height="1" fill="#fbbf24"/><rect x="6" y="11" width="4" height="3" fill="#92400e"/></svg>`
+      },
+      {
+        id: "bell",
+        svg: `<svg class="w-8 h-8 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="2" width="2" height="1" fill="#dc2626"/><rect x="5" y="3" width="6" height="2" fill="#fbbf24"/><rect x="4" y="5" width="8" height="4" fill="#f59e0b"/><rect x="3" y="9" width="10" height="2" fill="#fbbf24"/><rect x="7" y="11" width="2" height="2" fill="#92400e"/><rect x="5" y="6" width="1" height="2" fill="#fef08a"/></svg>`
+      },
+      {
+        id: "wreath",
+        svg: `<svg class="w-8 h-8 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="2" width="6" height="2" fill="#16a34a"/><rect x="3" y="4" width="3" height="8" fill="#15803d"/><rect x="10" y="4" width="3" height="8" fill="#15803d"/><rect x="5" y="12" width="6" height="2" fill="#16a34a"/><rect x="6" y="2" width="4" height="2" fill="#dc2626"/><rect x="7" y="4" width="2" height="1" fill="#dc2626"/><rect x="4" y="7" width="1" height="1" fill="#fbbf24"/><rect x="11" y="8" width="1" height="1" fill="#dc2626"/></svg>`
+      },
+      {
+        id: "reindeer",
+        svg: `<svg class="w-8 h-8 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="2" width="1" height="3" fill="#78350f"/><rect x="12" y="2" width="1" height="3" fill="#78350f"/><rect x="4" y="4" width="2" height="1" fill="#78350f"/><rect x="10" y="4" width="2" height="1" fill="#78350f"/><rect x="5" y="5" width="6" height="6" fill="#b45309"/><rect x="6" y="7" width="1" height="1" fill="#074752"/><rect x="9" y="7" width="1" height="1" fill="#074752"/><rect x="7" y="8" width="2" height="2" fill="#dc2626"/><rect x="5" y="11" width="6" height="2" fill="#dc2626"/></svg>`
+      },
+      {
+        id: "candycane",
+        svg: `<svg class="w-8 h-8 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="2" width="4" height="2" fill="#dc2626"/><rect x="4" y="4" width="2" height="2" fill="#FFFDF6"/><rect x="5" y="4" width="1" height="2" fill="#E5E7EB"/><rect x="10" y="4" width="2" height="2" fill="#FFFDF6"/><rect x="11" y="4" width="1" height="2" fill="#E5E7EB"/><rect x="10" y="6" width="2" height="2" fill="#dc2626"/><rect x="10" y="8" width="2" height="2" fill="#FFFDF6"/><rect x="11" y="8" width="1" height="2" fill="#E5E7EB"/><rect x="10" y="10" width="2" height="2" fill="#dc2626"/><rect x="10" y="12" width="2" height="2" fill="#FFFDF6"/><rect x="11" y="12" width="1" height="2" fill="#E5E7EB"/></svg>`
+      },
+      {
+        id: "santa",
+        svg: `<svg class="w-8 h-8 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="1" width="6" height="2" fill="#dc2626"/><rect x="4" y="3" width="8" height="2" fill="#dc2626"/><rect x="3" y="5" width="10" height="1" fill="#FFFDF6"/><rect x="12" y="5" width="1" height="1" fill="#E5E7EB"/><rect x="4" y="6" width="8" height="4" fill="#fde68a"/><rect x="6" y="7" width="1" height="1" fill="#074752"/><rect x="9" y="7" width="1" height="1" fill="#074752"/><rect x="7" y="8" width="2" height="1" fill="#dc2626"/><rect x="3" y="10" width="10" height="4" fill="#FFFDF6"/><rect x="3" y="13" width="10" height="1" fill="#E5E7EB"/><rect x="5" y="14" width="6" height="1" fill="#E5E7EB"/></svg>`
+      },
+      {
+        id: "sleigh",
+        svg: `<svg class="w-8 h-8 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="3" height="3" fill="#16a34a"/><rect x="7" y="4" width="3" height="4" fill="#fbbf24"/><rect x="2" y="8" width="11" height="3" fill="#dc2626"/><rect x="12" y="6" width="2" height="4" fill="#dc2626"/><rect x="3" y="11" width="1" height="2" fill="#fbbf24"/><rect x="10" y="11" width="1" height="2" fill="#fbbf24"/><rect x="2" y="13" width="12" height="1" fill="#fbbf24"/></svg>`
+      },
+      {
+        id: "snowman",
+        svg: `<svg class="w-8 h-8 pixel-art-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="1" width="4" height="2" fill="#074752"/><rect x="5" y="3" width="6" height="3" fill="#FFFDF6"/><rect x="10" y="3" width="1" height="3" fill="#E5E7EB"/><rect x="6" y="4" width="1" height="1" fill="#074752"/><rect x="9" y="4" width="1" height="1" fill="#074752"/><rect x="8" y="5" width="2" height="1" fill="#f97316"/><rect x="5" y="6" width="6" height="1" fill="#dc2626"/><rect x="4" y="7" width="8" height="4" fill="#FFFDF6"/><rect x="11" y="7" width="1" height="4" fill="#E5E7EB"/><rect x="7" y="8" width="2" height="1" fill="#074752"/><rect x="3" y="11" width="10" height="3" fill="#FFFDF6"/><rect x="3" y="13" width="10" height="1" fill="#E5E7EB"/></svg>`
+      }
+    ];
+
+    const WISH_CATEGORIES = {
+      meat: {
+        title: "肉類",
+        order: 1,
+        items: ["牛扒", "牛仔骨", "一口牛", "羊架", "豬扒", "豬頸肉", "金沙骨", "叉燒", "雞翼", "雞扒", "雞腎", "雞軟骨"]
+      },
+      seafood: {
+        title: "海鮮",
+        order: 2,
+        items: ["魷魚", "墨魚嘴", "大蝦", "扇貝", "多春魚", "蜆", "生蠔"]
+      },
+      balls: {
+        title: "丸腸",
+        order: 3,
+        items: ["魚蛋", "牛丸", "燒賣", "墨魚丸", "龍蝦丸", "蟹籽包", "芝士丸", "貢丸", "花枝丸", "其他丸類", "芝士腸", "廚師腸", "生命麵包", "棉花糖"]
+      },
+      veg: {
+        title: "蔬果",
+        order: 4,
+        items: ["番薯", "粟米", "金菇", "大啡菇", "冬菇/雜菇", "矮瓜", "翠玉瓜"]
+      },
+      drinks: {
+        title: "飲品",
+        order: 5,
+        items: ["汽水", "無糖茶", "果汁", "啤酒/酒類", "蜜糖", "牛油", "芝士", "蒜蓉醬", "黑椒/鹽", "沙嗲醬"]
+      },
+      misc: {
+        title: "其他",
+        order: 6,
+        items: ["錫紙兜", "錫紙", "燒烤網", "食物夾", "炭夾", "較剪", "風扇", "炭精", "打火機/噴火槍", "紙碗", "紙碟", "紙杯", "筷子", "手套", "膠枱布", "紙巾", "濕紙巾", "廚房紙", "垃圾袋"]
+      }
+    };
+
+    const ITEM_KEYWORD_GROUPS = [
+      { key: "chicken", order: 10, words: ["雞"] },
+      { key: "beef", order: 20, words: ["牛"] },
+      { key: "pork", order: 30, words: ["豬", "金沙骨", "排骨", "叉燒", "煙肉", "午餐肉"] },
+      { key: "lamb", order: 40, words: ["羊"] },
+      { key: "seafood_shrimp", order: 48, words: ["蝦"] },
+      { key: "seafood_squid", order: 50, words: ["魷魚", "墨魚", "八爪魚"] },
+      { key: "seafood_shell", order: 55, words: ["蟹", "貝", "蜆", "蠔", "魚"] },
+      { key: "balls", order: 60, words: ["丸", "燒賣", "蟹籽包"] },
+      { key: "sausage", order: 65, words: ["腸"] },
+      { key: "bread_sweet", order: 70, words: ["包", "棉花糖", "番薯"] },
+      { key: "mushroom", order: 80, words: ["菇"] },
+      { key: "veg", order: 85, words: ["粟米", "瓜", "菜", "茄"] },
+      { key: "drink", order: 90, words: ["汽水", "茶", "果汁", "啤酒", "酒", "水", "可樂"] },
+      { key: "sauce", order: 95, words: ["蜜糖", "牛油", "芝士", "醬", "椒", "鹽"] },
+      { key: "foil", order: 100, words: ["錫紙"] },
+      { key: "paperware", order: 105, words: ["紙碗", "紙碟", "紙杯", "紙巾", "廚房紙", "筷子", "手套", "枱布", "垃圾袋"] },
+      { key: "fire_tools", order: 110, words: ["炭", "網", "夾", "較剪", "剪刀", "風扇", "火"] }
+    ];
+
+    function getItemClusterInfo(name) {
+      const clean = (name || "").trim().toLowerCase();
+      for (const grp of ITEM_KEYWORD_GROUPS) {
+        if (grp.words.some(w => clean.includes(w.toLowerCase()))) {
+          return { clusterKey: grp.key, order: grp.order };
+        }
+      }
+      return { clusterKey: `other_${clean.slice(0, 2)}`, order: 999 };
+    }
+
+    const PARTY_NAME_OVERRIDES = {
+      party_siuyuen: "筋仔堂",
+      party_chuling: "朱鈴堂"
+    };
+
+    const DEFAULT_PARTIES = [
+      { id: "party_dofen", name: "多芬堂", adults: 0, kids: 0, order: 1 },
+      { id: "party_siuyuen", name: "筋仔堂", adults: 0, kids: 0, order: 2 },
+      { id: "party_chuling", name: "朱鈴堂", adults: 0, kids: 0, order: 3 },
+      { id: "party_ashu", name: "阿鼠堂", adults: 0, kids: 0, order: 4 },
+      { id: "party_et", name: "ET堂", adults: 0, kids: 0, order: 5 }
+    ];
+
+    function normalizePartyName(party) {
+      if (!party) return party;
+      if (PARTY_NAME_OVERRIDES[party.id]) return { ...party, name: PARTY_NAME_OVERRIDES[party.id] };
+      if (party.name === "小婉堂") return { ...party, name: "筋仔堂" };
+      if (party.name === "朱玲堂") return { ...party, name: "朱鈴堂" };
+      if (party.name === "阿叔堂") return { ...party, name: "阿鼠堂" };
+      return party;
+    }
+
+    function normalizeWishStatus(st) {
+      if (st === "應咗頭" || st === "已認領" || st === "claimed" || st === "認咗頭" || st === "認頭") return "認頭";
+      if (st === "已買" || st === "買咗" || st === "bought" || st === "起貨") return "起貨";
+      if (st === "未買" || st === "unbought" || st === "懸空") return "懸空";
+      return st || "懸空";
+    }
+
+    let rtdb = null;
+    let targetIsoString = safeStorage.get("xmas2026_target_date") || DEFAULT_TARGET_DATE;
+    let pendingReceiptPhoto = "";
+    let editingReceiptPhoto = "";
+
+    let activeUserId = safeStorage.get("xmas2026_user_id") || "";
+    let activeUserName = safeStorage.get("xmas2026_user_name") || "";
+    let activeIconId = safeStorage.get("xmas2026_user_icon") || "";
+    let activePartyId = safeStorage.get("xmas2026_user_party") || "";
+
+    let modalIconId = "";
+    let modalPartyId = "";
+    let modalAdults = 0;
+    let modalKids = 0;
+    let modalPartyUnlocked = false;
+
+    let currentPickerCategory = "";
+    let pickerSelectedItems = new Set();
+
+    let activeDeleteShopId = null;
+    let activeReleaseMyOrderId = null;
+    let releaseMyOrderTimer = null;
+    let activeDeleteReceiptId = null;
+    let isAutoResettingEmptyRoster = false;
+    let lastBannerMode = "";
+    let lastCelebratedPersonalSig = "";
+
+    const appState = {
+      parties: [],
+      users: [],
+      wishes: [],
+      receipts: [],
+      shoppingFilter: "ALL",
+      categoryFilter: "ALL",
+      myOrdersOnly: false,
+      partyOrdersMode: false
+    };
+
+    // ==================== NATURAL iOS KEYBOARD NAV TOGGLE ====================
+    function setupVisualViewportLock() {
+      const bottomNav = document.getElementById("bottom-nav-bar");
+      const baseWindowHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+
+      const setBottomNavHidden = (shouldHide) => {
+        if (!bottomNav) return;
+        if (shouldHide) bottomNav.classList.add("hidden");
+        else bottomNav.classList.remove("hidden");
+      };
+
+      const isTextInputEl = (el) => {
+        if (!el) return false;
+        if (el.tagName === "TEXTAREA") return true;
+        if (el.tagName === "INPUT") {
+          const nonKeyboardTypes = ["file", "checkbox", "radio", "button", "submit", "reset", "color", "range"];
+          return !nonKeyboardTypes.includes((el.type || "text").toLowerCase());
+        }
+        return false;
+      };
+
+      const isTextInputFocused = () => isTextInputEl(document.activeElement);
+
+      const syncViewportBounds = () => {
+        const vv = window.visualViewport;
+        const currentH = vv ? vv.height : window.innerHeight;
+        const keyboardOpenByHeight = baseWindowHeight > 0 && (baseWindowHeight - currentH) > 120;
+        const textFocused = isTextInputFocused();
+        setBottomNavHidden(textFocused || keyboardOpenByHeight);
+      };
+
+      syncViewportBounds();
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncViewportBounds);
+        window.visualViewport.addEventListener("scroll", syncViewportBounds);
+      }
+
+      window.addEventListener("scroll", syncViewportBounds, { passive: true });
+      document.addEventListener("focusin", syncViewportBounds);
+      document.addEventListener("focusout", () => {
+        setTimeout(syncViewportBounds, 80);
+      });
+    }
+
+    function setSyncStatus(state, label) {
+      const dot = document.getElementById("sync-status-dot");
+      const text = document.getElementById("sync-status-text");
+      if (!dot || !text) return;
+      text.textContent = label;
+      dot.classList.remove("bg-[#fbbf24]", "bg-emerald-400", "bg-[#dc2626]");
+      if (state === "synced") dot.classList.add("bg-emerald-400");
+      else if (state === "offline") dot.classList.add("bg-[#dc2626]");
+      else dot.classList.add("bg-[#fbbf24]");
+    }
+
+    function getDeduplicatedUsers() {
+      const seenNames = new Set();
+      const sorted = [...appState.users].sort((a, b) => {
+        if (a.id === activeUserId) return -1;
+        if (b.id === activeUserId) return 1;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+      const result = [];
+      for (const u of sorted) {
+        const cleanName = (u.name || "").trim();
+        if (!cleanName) continue;
+        const key = cleanName.toLowerCase();
+        if (seenNames.has(key)) continue;
+        seenNames.add(key);
+        result.push({ ...u, name: cleanName });
+      }
+      return result;
+    }
+
+    async function clearAllDataWhenRosterEmpty(syncRemote = true) {
+      if (isAutoResettingEmptyRoster) return;
+      isAutoResettingEmptyRoster = true;
+      try {
+        activeUserId = "";
+        activeUserName = "";
+        activeIconId = "";
+        activePartyId = "";
+        modalIconId = "";
+        modalPartyId = "";
+        modalPartyUnlocked = false;
+        lastCelebratedPersonalSig = "";
+
+        safeStorage.remove("xmas2026_user_id");
+        safeStorage.remove("xmas2026_user_name");
+        safeStorage.remove("xmas2026_user_icon");
+        safeStorage.remove("xmas2026_user_party");
+
+        appState.users = [];
+        appState.wishes = [];
+        appState.receipts = [];
+        appState.parties = DEFAULT_PARTIES.map(p => ({ ...p, adults: 0, kids: 0 }));
+
+        saveLocalData();
+        renderAll();
+
+        if (syncRemote && rtdb) {
+          const resetPartiesObj = {};
+          appState.parties.forEach(p => { resetPartiesObj[p.id] = p; });
+          await update(ref(rtdb), {
+            users: null,
+            wishes: null,
+            receipts: null,
+            parties: resetPartiesObj
+          });
+        }
+      } catch (err) {
+        console.warn("Empty roster auto-reset error:", err);
+      } finally {
+        isAutoResettingEmptyRoster = false;
+      }
+    }
+
+    function loadLocalData() {
+      try {
+        const savedParties = safeStorage.get("xmas2026_parties_v2");
+        if (savedParties) {
+          const parsed = JSON.parse(savedParties);
+          const mergedMap = new Map(DEFAULT_PARTIES.map(p => [p.id, { ...p }]));
+          parsed.forEach(p => {
+            if (p && p.id) {
+              const norm = normalizePartyName(p);
+              mergedMap.set(norm.id, { ...(mergedMap.get(norm.id) || {}), ...norm });
+            }
+          });
+          appState.parties = Array.from(mergedMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99));
+        } else {
+          appState.parties = DEFAULT_PARTIES.map(p => ({ ...p }));
+        }
+
+        const savedUsers = safeStorage.get("xmas2026_users_v2");
+        appState.users = savedUsers ? JSON.parse(savedUsers) : [];
+
+        const savedWishes = safeStorage.get("xmas2026_wishes_v2");
+        appState.wishes = savedWishes
+          ? JSON.parse(savedWishes).map(w => ({
+              ...w,
+              name: w.name === "剪刀" ? "較剪" : w.name,
+              status: normalizeWishStatus(w.status)
+            }))
+          : [];
+
+        const savedReceipts = safeStorage.get("xmas2026_receipts_v2");
+        appState.receipts = savedReceipts ? JSON.parse(savedReceipts) : [];
+
+        if (activeUserName && !activeUserId) {
+          activeUserId = `u_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+          safeStorage.set("xmas2026_user_id", activeUserId);
+        }
+        if (activeUserId && activeUserName && !appState.users.some(u => u.id === activeUserId)) {
+          appState.users.push({
+            id: activeUserId,
+            name: activeUserName,
+            iconId: activeIconId || PIXEL_ICONS[0].id,
+            partyId: activePartyId || "",
+            updatedAt: Date.now()
+          });
+        }
+
+        if (appState.users.length === 0) {
+          appState.wishes = [];
+          appState.receipts = [];
+          appState.parties = DEFAULT_PARTIES.map(p => ({ ...p, adults: 0, kids: 0 }));
+          saveLocalData();
+        }
+      } catch {
+        appState.parties = DEFAULT_PARTIES.map(p => ({ ...p }));
+      }
+    }
+
+    function saveLocalData() {
+      safeStorage.set("xmas2026_parties_v2", JSON.stringify(appState.parties));
+      safeStorage.set("xmas2026_users_v2", JSON.stringify(appState.users));
+      safeStorage.set("xmas2026_wishes_v2", JSON.stringify(appState.wishes));
+      safeStorage.set("xmas2026_receipts_v2", JSON.stringify(appState.receipts));
+    }
+
+    function getUserNameById(uid, fallbackName = "") {
+      if (!uid) return fallbackName || "";
+      const found = appState.users.find(u => u.id === uid);
+      return found ? found.name : (fallbackName || "");
+    }
+
+    function splitInputItems(rawText) {
+      if (!rawText) return [];
+      return rawText
+        .split(/[\s,，、\n]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function formatAmt(n) {
+      const num = Number(n) || 0;
+      return Number.isInteger(num) ? String(num) : num.toFixed(1);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function getHeadcountStats() {
+      const totalAdults = appState.parties.reduce((s, p) => s + (Number(p.adults) || 0), 0);
+      const totalKids = appState.parties.reduce((s, p) => s + (Number(p.kids) || 0), 0);
+      return { totalAdults, totalKids };
+    }
+
+    function renderWelcomeHeadcount() {
+      const { totalAdults, totalKids } = getHeadcountStats();
+      const pill = document.getElementById("welcome-headcount-pill");
+      if (pill) {
+        pill.textContent = `蒲頭：${totalAdults}大${totalKids}小`;
+      }
+    }
+
+    // ==================== CENTERED TOAST ====================
+    window.hideToast = function() {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      clearTimeout(window._toastTimer);
+      el.classList.remove("opacity-100");
+      el.classList.add("opacity-0", "pointer-events-none");
+      window._toastShownAt = 0;
+    };
+
+    window.showToast = function(msg, customDurationMs) {
+      const el = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-message");
+      if (!el || !msgEl) return;
+
+      const text = String(msg || "");
+      const isMultiLine = text.includes("\n");
+      const isWelcomeGreeting = text.includes("咩風刮你嚟棒場呀");
+      const duration = typeof customDurationMs === "number"
+        ? customDurationMs
+        : ((isMultiLine || isWelcomeGreeting) ? 4000 : 3500);
+
+      if (isMultiLine) {
+        const lines = text.split("\n").map(line => line.trim()).filter(Boolean);
+        msgEl.innerHTML = lines
+          .map(line => `<div class="whitespace-nowrap">${escapeHtml(line)}</div>`)
+          .join("");
+        el.classList.remove("whitespace-nowrap", "px-6", "py-2.5", "text-xs");
+        el.classList.add("px-4", "py-2.5", "leading-relaxed", "text-[11px]", "sm:text-xs");
+      } else {
+        msgEl.textContent = text;
+        el.classList.remove("px-4", "py-3", "leading-relaxed", "text-[11px]", "sm:text-xs");
+        el.classList.add("whitespace-nowrap", "px-6", "py-2.5", "text-xs");
+      }
+
+      el.classList.remove("opacity-0", "pointer-events-none");
+      el.classList.add("opacity-100");
+      window._toastShownAt = Date.now();
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        window.hideToast();
+      }, duration);
+    };
+
+    document.addEventListener("pointerdown", () => {
+      if (!window._toastShownAt) return;
+      if (Date.now() - window._toastShownAt < 150) return;
+      window.hideToast();
+    }, true);
+
+    // ==================== VIEW NAVIGATION ====================
+    window.switchView = function(viewKey) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(`view-${viewKey}`)?.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        if (btn.dataset.nav === viewKey && viewKey !== "welcome") {
+          btn.classList.add("nav-item-active");
+        } else {
+          btn.classList.remove("nav-item-active");
+        }
+      });
+
+      if (viewKey === "receipts") {
+        syncReceiptPayerAndParty();
+        syncReceiptClearBtns();
+      }
+    };
+
+    window.switchSummaryTab = function(tabKey) {
+      document.querySelectorAll(".sumtab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`sumtab-${tabKey}`)?.classList.remove("hidden");
+
+      document.querySelectorAll(".sumtab-btn").forEach(btn => {
+        if (btn.dataset.sumtab === tabKey) {
+          btn.classList.add("bg-[#128292]", "text-white");
+          btn.classList.remove("bg-white", "text-[#074752]");
+        } else {
+          btn.classList.remove("bg-[#128292]", "text-white");
+          btn.classList.add("bg-white", "text-[#074752]");
+        }
+      });
+    };
+
+    // ==================== IDENTITY / ACCOUNT MODAL ====================
+    function renderGreeting() {
+      const subEl = document.getElementById("welcome-greeting-sub");
+      const nameEl = document.getElementById("welcome-user-name");
+      const iconEl = document.getElementById("welcome-user-icon");
+      const partyBadge = document.getElementById("welcome-party-badge");
+      const partyText = document.getElementById("welcome-party-text");
+      const accBtn = document.getElementById("welcome-account-btn");
+      const accBtnText = document.getElementById("welcome-account-btn-text");
+      const unregBanner = document.getElementById("receipt-unregistered-banner");
+
+      accBtn.classList.remove("bg-[#E0F7F8]");
+      accBtn.classList.add("bg-[#fbbf24]", "hover:bg-[#fcd34d]", "text-[#074752]");
+
+      if (!activeUserName) {
+        if (subEl) subEl.textContent = "未請教";
+        nameEl.textContent = "稀客到！";
+        iconEl.classList.add("hidden");
+        iconEl.innerHTML = "";
+        partyBadge.classList.add("hidden");
+        accBtnText.textContent = "→ 響朵！";
+        if (unregBanner) unregBanner.classList.remove("hidden");
+        return;
+      }
+
+      if (unregBanner) unregBanner.classList.add("hidden");
+      if (subEl) subEl.textContent = "真係俾足面呀！";
+      nameEl.textContent = activeUserName;
+      const iconObj = PIXEL_ICONS.find(ic => ic.id === activeIconId) || PIXEL_ICONS[0];
+      iconEl.innerHTML = iconObj.svg;
+      iconEl.classList.remove("hidden");
+
+      const partyObj = appState.parties.find(p => p.id === activePartyId);
+      if (partyObj) {
+        partyText.textContent = `${partyObj.name}猛人`;
+        partyBadge.classList.remove("hidden");
+      } else {
+        partyBadge.classList.add("hidden");
+      }
+
+      accBtnText.textContent = "睇過？";
+    }
+
+    function renderReclaimUserSelect() {
+      const slot = document.getElementById("reclaim-identity-slot");
+      const submitBtn = document.getElementById("identity-submit-btn");
+      const sel = document.getElementById("reclaim-user-select");
+      if (!slot || !sel || !submitBtn) return;
+
+      slot.classList.remove("hidden");
+      submitBtn.classList.remove("col-span-3");
+      submitBtn.classList.add("col-span-2");
+
+      const dedupedUsers = getDeduplicatedUsers();
+      const isLoggedIn = Boolean(activeUserName && activePartyId);
+
+      // Filter "堂口名冊" to activePartyId when logged in; show all when logged out ("稀客")
+      if (isLoggedIn) {
+        const myParty = appState.parties.find(p => p.id === activePartyId);
+        const myPartyMembers = dedupedUsers.filter(u => u.partyId === activePartyId);
+        if (myPartyMembers.length === 0) {
+          sel.innerHTML = `<option value="">堂口名冊</option><option value="" disabled>呢度冇人識你呀！</option>`;
+        } else {
+          const opts = myPartyMembers.map(u => `<option value="${escapeAttr(u.id)}">${escapeHtml(u.name)}</option>`).join("");
+          const groupLabel = myParty ? myParty.name : "本堂名冊";
+          sel.innerHTML = `<option value="">堂口名冊</option><optgroup label="${escapeAttr(groupLabel)}">${opts}</optgroup>`;
+        }
+        sel.value = "";
+        return;
+      }
+
+      if (dedupedUsers.length === 0) {
+        sel.innerHTML = `<option value="">堂口名冊</option><option value="" disabled>呢度冇人識你呀！</option>`;
+        sel.value = "";
+        return;
+      }
+
+      const groupedHtml = appState.parties.map(party => {
+        const members = dedupedUsers.filter(u => u.partyId === party.id);
+        if (members.length === 0) return "";
+        const opts = members.map(u => `<option value="${escapeAttr(u.id)}">${escapeHtml(u.name)}</option>`).join("");
+        return `<optgroup label="${escapeAttr(party.name)}">${opts}</optgroup>`;
+      }).join("");
+
+      const unassigned = dedupedUsers.filter(u => !appState.parties.some(p => p.id === u.partyId));
+      const unassignedHtml = unassigned.length > 0
+        ? `<optgroup label="其他街坊">${unassigned.map(u => `<option value="${escapeAttr(u.id)}">${escapeHtml(u.name)}</option>`).join("")}</optgroup>`
+        : "";
+
+      sel.innerHTML = `<option value="">堂口名冊</option>${groupedHtml}${unassignedHtml}`;
+      sel.value = "";
+    }
+
+    window.reclaimExistingUser = function(selectedUserId) {
+      if (!selectedUserId) return;
+      const found = appState.users.find(u => u.id === selectedUserId);
+      if (!found) return;
+
+      activeUserId = found.id;
+      activeUserName = found.name;
+      activeIconId = found.iconId || PIXEL_ICONS[0].id;
+      activePartyId = found.partyId || "";
+      lastCelebratedPersonalSig = "";
+
+      safeStorage.set("xmas2026_user_id", activeUserId);
+      safeStorage.set("xmas2026_user_name", activeUserName);
+      safeStorage.set("xmas2026_user_icon", activeIconId);
+      safeStorage.set("xmas2026_user_party", activePartyId);
+
+      renderAll();
+      const wishSel = document.getElementById("wish-assignee");
+      if (wishSel) wishSel.value = activeUserId;
+      closeIdentityModal();
+      const partyName = appState.parties.find(p => p.id === activePartyId)?.name || "";
+      showToast(`歡迎歸位，${partyName ? partyName + "猛人 " : ""}${activeUserName}！`, 4000);
+    };
+
+    function clearHeadcountBoxError() {
+      const hcBox = document.getElementById("identity-headcount-box");
+      if (hcBox) {
+        hcBox.classList.remove("input-error-shake");
+      }
+    }
+
+    window.openIdentityModal = function() {
+      clearHeadcountBoxError();
+      const isJoined = Boolean(activeUserName);
+      document.getElementById("identity-modal-title").textContent = isJoined ? "睇過？" : "未請教！";
+      document.getElementById("identity-name-input").value = activeUserName;
+
+      renderReclaimUserSelect();
+
+      const wipeRow = document.getElementById("wipe-identity-row");
+      if (wipeRow) {
+        if (isJoined) wipeRow.classList.remove("hidden");
+        else wipeRow.classList.add("hidden");
+      }
+
+      modalIconId = activeIconId || PIXEL_ICONS[0].id;
+      modalPartyId = activePartyId || "";
+      modalPartyUnlocked = !isJoined;
+
+      renderIdentityIconGrid();
+      renderIdentityPartyPicks();
+      syncModalHeadcountUI();
+
+      document.getElementById("identity-modal").classList.remove("hidden");
+    };
+
+    window.closeIdentityModal = function() {
+      clearHeadcountBoxError();
+      document.getElementById("identity-modal").classList.add("hidden");
+    };
+
+    window.unlockPartySelection = function() {
+      modalPartyUnlocked = true;
+      renderIdentityPartyPicks();
+      showToast("即刻跟第二個大佬！");
+    };
+
+    window.openWipeConfirmModal = function() {
+      document.getElementById("wipe-confirm-modal").classList.remove("hidden");
+    };
+
+    window.closeWipeConfirmModal = function() {
+      document.getElementById("wipe-confirm-modal").classList.add("hidden");
+    };
+
+    window.executeWipeIdentity = async function() {
+      const oldUserId = activeUserId;
+      const oldUserName = activeUserName;
+      const oldPartyId = activePartyId;
+
+      safeStorage.remove("xmas2026_user_id");
+      safeStorage.remove("xmas2026_user_name");
+      safeStorage.remove("xmas2026_user_icon");
+      safeStorage.remove("xmas2026_user_party");
+
+      activeUserId = "";
+      activeUserName = "";
+      activeIconId = "";
+      activePartyId = "";
+      modalIconId = "";
+      modalPartyId = "";
+      modalPartyUnlocked = false;
+      appState.myOrdersOnly = false;
+      appState.partyOrdersMode = false;
+      lastCelebratedPersonalSig = "";
+
+      if (oldUserId) {
+        appState.users = appState.users.filter(u => u.id !== oldUserId);
+      }
+      if (oldUserName) {
+        const lowerOld = oldUserName.trim().toLowerCase();
+        appState.users = appState.users.filter(u => (u.name || "").trim().toLowerCase() !== lowerOld);
+      }
+
+      if (appState.users.length === 0) {
+        await clearAllDataWhenRosterEmpty(true);
+        closeWipeConfirmModal();
+        closeIdentityModal();
+        showToast("全場清零，已洗底重新開始！");
+        return;
+      }
+
+      const deletedReceiptIds = appState.receipts
+        .filter(r => (oldUserId && r.payerId === oldUserId) || (!r.payerId && oldUserName && r.payerName === oldUserName))
+        .map(r => r.id);
+      appState.receipts = appState.receipts.filter(r => !deletedReceiptIds.includes(r.id));
+
+      const deletedWishIds = [];
+      const revertedWishes = [];
+      appState.wishes = appState.wishes.filter(w => {
+        const isCreator = oldUserId && w.creatorId === oldUserId;
+        const isAssignee = (oldUserId && w.assigneeId === oldUserId) || (!w.assigneeId && oldUserName && w.assigneeName === oldUserName);
+        if (isCreator) {
+          deletedWishIds.push(w.id);
+          return false;
+        }
+        if (isAssignee) {
+          w.assigneeId = "";
+          w.assigneeName = "";
+          const curSt = normalizeWishStatus(w.status);
+          if (curSt === "認頭" || curSt === "起貨") {
+            w.status = "懸空";
+          }
+          revertedWishes.push(w);
+        }
+        return true;
+      });
+
+      const oldParty = appState.parties.find(p => p.id === oldPartyId);
+      if (oldParty) {
+        oldParty.adults = Math.max(0, (Number(oldParty.adults) || 0) - 1);
+      }
+
+      saveLocalData();
+      renderAll();
+      closeWipeConfirmModal();
+      closeIdentityModal();
+      showToast("已洗底上岸，各走各路！");
+
+      if (rtdb) {
+        try {
+          if (oldUserId) await remove(ref(rtdb, `users/${oldUserId}`));
+          for (const rid of deletedReceiptIds) {
+            await remove(ref(rtdb, `receipts/${rid}`));
+          }
+          for (const wid of deletedWishIds) {
+            await remove(ref(rtdb, `wishes/${wid}`));
+          }
+          for (const rw of revertedWishes) {
+            await set(ref(rtdb, `wishes/${rw.id}`), rw);
+          }
+          if (oldParty) {
+            await set(ref(rtdb, `parties/${oldParty.id}`), oldParty);
+          }
+        } catch (err) {
+          console.warn("RTDB wipe sync error:", err);
+        }
+      }
+    };
+
+    function renderIdentityIconGrid() {
+      document.getElementById("identity-icon-grid").innerHTML = PIXEL_ICONS.map(ic => {
+        const isSelected = ic.id === modalIconId;
+        return `
+          <button type="button" onclick="selectModalIcon('${ic.id}')" class="pixel-btn py-2 flex items-center justify-center ${
+            isSelected ? "bg-[#E0F7F8] ring-2 ring-[#fbbf24]" : "bg-white hover:bg-[#E0F7F8]/40"
+          }">
+            ${ic.svg}
+          </button>
+        `;
+      }).join("");
+    }
+
+    window.selectModalIcon = function(iconId) {
+      modalIconId = iconId;
+      renderIdentityIconGrid();
+    };
+
+    function renderIdentityPartyPicks() {
+      const isLockedMode = Boolean(activeUserName) && !modalPartyUnlocked;
+      const partyBtns = appState.parties.map(p => {
+        const isSelected = p.id === modalPartyId;
+        if (isLockedMode && !isSelected) {
+          return `
+            <button type="button" disabled class="pixel-btn py-2 px-1 text-xs font-black text-center truncate bg-slate-100 text-slate-400 border-slate-300 opacity-60 cursor-not-allowed">
+              ${escapeHtml(p.name)}
+            </button>
+          `;
+        }
+        return `
+          <button type="button" onclick="selectModalParty('${p.id}')" class="pixel-btn py-2 px-1 text-xs font-black text-center truncate ${
+            isSelected ? "bg-[#128292] text-white" : "bg-white text-[#074752] hover:bg-[#E0F7F8]"
+          }">
+            ${escapeHtml(p.name)}
+          </button>
+        `;
+      }).join("");
+
+      const unlockSlot = isLockedMode
+        ? `<button type="button" onclick="unlockPartySelection()" class="py-2 px-1 text-[11px] font-black text-[#128292] hover:text-[#074752] underline decoration-dotted text-center flex items-center justify-center">想過堂口？</button>`
+        : "";
+
+      document.getElementById("identity-party-picks").innerHTML = partyBtns + unlockSlot;
+    }
+
+    window.selectModalParty = function(partyId) {
+      if (Boolean(activeUserName) && !modalPartyUnlocked && partyId !== modalPartyId) return;
+      clearHeadcountBoxError();
+      modalPartyId = partyId;
+      renderIdentityPartyPicks();
+      syncModalHeadcountUI();
+    };
+
+    function syncModalHeadcountUI() {
+      clearHeadcountBoxError();
+      const box = document.getElementById("identity-headcount-box");
+      const labelEl = document.getElementById("modal-party-headcount-label");
+      if (!modalPartyId) {
+        box.classList.add("hidden");
+        return;
+      }
+      const found = appState.parties.find(p => p.id === modalPartyId);
+      modalAdults = found ? (Number(found.adults) || 0) : 0;
+      modalKids = found ? (Number(found.kids) || 0) : 0;
+      if (labelEl && found) {
+        labelEl.textContent = `${found.name}點齊人馬（直接填堂口總數，以免重複）：`;
+      }
+      document.getElementById("modal-adults-val").textContent = modalAdults;
+      document.getElementById("modal-kids-val").textContent = modalKids;
+      box.classList.remove("hidden");
+    }
+
+    window.adjustModalHeadcount = function(field, delta) {
+      if (field === "adults") {
+        modalAdults = Math.max(0, modalAdults + delta);
+        document.getElementById("modal-adults-val").textContent = modalAdults;
+        if (modalAdults >= 1) {
+          clearHeadcountBoxError();
+        }
+      } else {
+        modalKids = Math.max(0, modalKids + delta);
+        document.getElementById("modal-kids-val").textContent = modalKids;
+      }
+    };
+
+    document.getElementById("identity-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawName = document.getElementById("identity-name-input").value;
+      const nameVal = rawName.trim().replace(/\s+/g, " ");
+      if (!nameVal) {
+        showToast("請輸入你嘅大名！");
+        return;
+      }
+      if (!modalPartyId) {
+        showToast("請揀返你係邊個堂口㗎？");
+        return;
+      }
+      if ((Number(modalAdults) || 0) < 1) {
+        const hcBox = document.getElementById("identity-headcount-box");
+        if (hcBox) {
+          hcBox.classList.remove("input-error-shake");
+          void hcBox.offsetWidth;
+          hcBox.classList.add("input-error-shake");
+          clearTimeout(window._hcShakeTimer);
+          window._hcShakeTimer = setTimeout(() => {
+            hcBox.classList.remove("input-error-shake");
+          }, 900);
+        }
+        showToast("無兄弟到場？點齊人馬先！");
+        return;
+      }
+
+      clearHeadcountBoxError();
+      const normNewName = nameVal.toLowerCase();
+      const existingSameNameUser = appState.users.find(u =>
+        (u.name || "").trim().replace(/\s+/g, " ").toLowerCase() === normNewName
+      );
+
+      if (!activeUserId) {
+        activeUserId = existingSameNameUser
+          ? existingSameNameUser.id
+          : `u_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        safeStorage.set("xmas2026_user_id", activeUserId);
+      }
+
+      const prevUserName = activeUserName;
+      activeUserName = nameVal;
+      activeIconId = modalIconId || PIXEL_ICONS[0].id;
+      activePartyId = modalPartyId;
+
+      safeStorage.set("xmas2026_user_name", activeUserName);
+      safeStorage.set("xmas2026_user_icon", activeIconId);
+      safeStorage.set("xmas2026_user_party", activePartyId);
+
+      const userRecord = {
+        id: activeUserId,
+        name: activeUserName,
+        iconId: activeIconId,
+        partyId: activePartyId,
+        updatedAt: Date.now()
+      };
+
+      const staleDuplicateIds = appState.users
+        .filter(u => u.id !== activeUserId && (
+          (prevUserName && u.name.trim().toLowerCase() === prevUserName.trim().toLowerCase()) ||
+          u.name.trim().toLowerCase() === normNewName
+        ))
+        .map(u => u.id);
+
+      appState.users = appState.users.filter(u => !staleDuplicateIds.includes(u.id));
+      const existingIdx = appState.users.findIndex(u => u.id === activeUserId);
+      if (existingIdx >= 0) appState.users[existingIdx] = userRecord;
+      else appState.users.push(userRecord);
+
+      const targetParty = appState.parties.find(p => p.id === activePartyId);
+      if (targetParty) {
+        targetParty.adults = modalAdults;
+        targetParty.kids = modalKids;
+      }
+
+      saveLocalData();
+      renderAll();
+      const wishSel = document.getElementById("wish-assignee");
+      if (wishSel) wishSel.value = activeUserId;
+      closeIdentityModal();
+      showToast(`哇${activeUserName}！咩風刮你嚟棒場呀？`, 4000);
+
+      if (rtdb) {
+        try {
+          await set(ref(rtdb, `users/${userRecord.id}`), userRecord);
+          for (const dupId of staleDuplicateIds) {
+            await remove(ref(rtdb, `users/${dupId}`));
+          }
+          if (targetParty) {
+            await set(ref(rtdb, `parties/${targetParty.id}`), targetParty);
+          }
+        } catch (err) {
+          console.warn("RTDB user sync error:", err);
+        }
+      }
+    });
+
+    // ==================== 點菜紙 ASSIGNEE DROPDOWN ====================
+    function renderWishAssigneeOptions() {
+      const sel = document.getElementById("wish-assignee");
+      if (!sel) return;
+      const hadUserOptionBefore = sel.options.length > 1;
+      const prevVal = sel.value;
+
+      if (activeUserId && activeUserName) {
+        sel.innerHTML = `<option value="${escapeAttr(activeUserId)}">${escapeHtml(activeUserName)}</option><option value="UNCLAIMED">等認頭</option>`;
+        if (hadUserOptionBefore && prevVal === "UNCLAIMED") {
+          sel.value = "UNCLAIMED";
+        } else {
+          sel.value = activeUserId;
+        }
+      } else {
+        sel.innerHTML = `<option value="UNCLAIMED">等認頭</option>`;
+        sel.value = "UNCLAIMED";
+      }
+    }
+
+    // ==================== CATEGORY MULTI-SELECT MODAL ====================
+    window.openCategoryPicker = function(catKey) {
+      const cat = WISH_CATEGORIES[catKey];
+      if (!cat) return;
+      currentPickerCategory = catKey;
+      pickerSelectedItems = new Set();
+      document.getElementById("category-picker-title").textContent = `揀選：${cat.title}`;
+      document.getElementById("category-custom-input").value = "";
+      renderCategoryPickerGrid();
+      document.getElementById("category-picker-modal").classList.remove("hidden");
+    };
+
+    window.closeCategoryPicker = function() {
+      pickerSelectedItems.clear();
+      document.getElementById("category-picker-modal").classList.add("hidden");
+    };
+
+    function renderCategoryPickerGrid() {
+      const cat = WISH_CATEGORIES[currentPickerCategory];
+      if (!cat) return;
+      const existingNames = new Set(appState.wishes.map(w => (w.name || "").trim()));
+
+      document.getElementById("category-picker-items").innerHTML = cat.items.map(item => {
+        const isSel = pickerSelectedItems.has(item);
+        const alreadyInList = existingNames.has(item);
+        return `
+          <button type="button" onclick="togglePickerItem('${escapeAttr(item)}')" class="relative pixel-btn w-full flex items-center justify-center text-center text-xs font-black py-2 px-1 ${
+            isSel ? "bg-[#128292] text-white" : "bg-[#E0F7F8] hover:bg-[#cffafe] text-[#074752]"
+          }">
+            ${(!isSel && alreadyInList)
+              ? '<span class="absolute -top-1.5 -right-1 bg-[#fbbf24] text-[#074752] text-[8px] font-black px-1 leading-tight border border-[#074752] rounded-[2px]">已有</span>'
+              : ""}
+            <span class="truncate">${escapeHtml(item)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    window.togglePickerItem = function(itemName) {
+      if (pickerSelectedItems.has(itemName)) {
+        pickerSelectedItems.delete(itemName);
+      } else {
+        pickerSelectedItems.add(itemName);
+      }
+      renderCategoryPickerGrid();
+    };
+
+    window.confirmCategorySelection = async function() {
+      const customInput = document.getElementById("category-custom-input");
+      const customItems = customInput ? splitInputItems(customInput.value) : [];
+      const allToAdd = [...pickerSelectedItems, ...customItems];
+
+      if (allToAdd.length === 0) {
+        showToast("揀定心水先好落柯打！");
+        return;
+      }
+
+      const assigneeVal = document.getElementById("wish-assignee")?.value || "UNCLAIMED";
+      const categoryToUse = currentPickerCategory;
+      if (customInput) customInput.value = "";
+      closeCategoryPicker();
+
+      showToast(`已落柯打！加入咗 ${allToAdd.length} 項`);
+      await addMultipleWishes(allToAdd, categoryToUse, assigneeVal);
+    };
+
+    async function addMultipleWishes(itemNames, categoryKey, assigneeVal) {
+      const isUnclaimed = !assigneeVal || assigneeVal === "UNCLAIMED";
+      const assigneeId = isUnclaimed ? "" : assigneeVal;
+      const assigneeName = isUnclaimed ? "" : (getUserNameById(assigneeId) || activeUserName);
+      const status = isUnclaimed ? "懸空" : "認頭";
+      const baseNow = Date.now();
+      const rtdbUpdates = {};
+
+      itemNames.forEach((rawName, idx) => {
+        const name = String(rawName || "").trim();
+        if (!name) return;
+        const uniqueId = `w_${baseNow}_${idx}_${Math.random().toString(36).slice(2, 8)}`;
+        const wishObj = {
+          id: uniqueId,
+          name,
+          category: categoryKey || "misc",
+          qty: 0,
+          creatorId: activeUserId || "",
+          assigneeId,
+          assigneeName,
+          status,
+          createdAt: baseNow + idx
+        };
+
+        appState.wishes.push(wishObj);
+        rtdbUpdates[`wishes/${uniqueId}`] = wishObj;
+      });
+
+      saveLocalData();
+      renderAll();
+
+      if (rtdb && Object.keys(rtdbUpdates).length > 0) {
+        try {
+          await update(ref(rtdb), rtdbUpdates);
+        } catch (err) {
+          console.warn("RTDB wish batch add error:", err);
+        }
+      }
+    }
+
+    // ==================== COUNTDOWN & FULL-BLEED PARTY / FAREWELL BANNER ====================
+    function getCutoffTimestamp(isoStr) {
+      const raw = isoStr || DEFAULT_TARGET_DATE;
+      const datePart = raw.split("T")[0];
+      if (!datePart) return new Date("2026-12-19T22:00:00").getTime();
+      return new Date(`${datePart}T22:00:00`).getTime();
+    }
+
+    function updateCountdown() {
+      const effectiveTarget = targetIsoString || DEFAULT_TARGET_DATE;
+      const targetTime = new Date(effectiveTarget).getTime();
+      const cutoffTime = getCutoffTimestamp(effectiveTarget);
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      const bannerCard = document.getElementById("welcome-banner-frame");
+      const activeBox = document.getElementById("countdown-active-box");
+      const partyBanner = document.getElementById("party-time-banner");
+      const headlineEl = document.getElementById("party-banner-headline");
+      const subpillEl = document.getElementById("party-banner-subpill");
+      const chipEl = document.getElementById("party-date-chip");
+      const timeChipEl = document.getElementById("party-time-chip");
+
+      const dObj = new Date(effectiveTarget);
+      if (!isNaN(dObj.getTime())) {
+        const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
+        chipEl.textContent = `${dObj.getFullYear()}年${dObj.getMonth() + 1}月${dObj.getDate()}日 (${weekdays[dObj.getDay()]})`;
+        if (timeChipEl) {
+          const hh = String(dObj.getHours()).padStart(2, "0");
+          const mm = String(dObj.getMinutes()).padStart(2, "0");
+          timeChipEl.textContent = `${hh}:${mm}`;
+        }
+      }
+
+      if (isNaN(targetTime) || diff <= 0) {
+        activeBox.classList.add("hidden");
+        partyBanner.classList.remove("hidden");
+
+        const isPastCutoff = !isNaN(cutoffTime) && now >= cutoffTime;
+        const mode = isPastCutoff ? "farewell" : "party";
+        if (mode !== lastBannerMode) {
+          lastBannerMode = mode;
+          if (isPastCutoff) {
+            bannerCard?.classList.remove("banner-party-active");
+            bannerCard?.classList.add("banner-farewell-active");
+            if (headlineEl) {
+              headlineEl.className = "font-pixel-cjk pixel-hard-shadow-farewell headline-cjk-compensated";
+              headlineEl.textContent = "江湖再見！不見不散！";
+            }
+            if (subpillEl) {
+              subpillEl.className = "banner-pill-anchor";
+              subpillEl.textContent = "2026 聖誕聯歡 BBQ 圓滿結束";
+            }
+          } else {
+            bannerCard?.classList.remove("banner-farewell-active");
+            bannerCard?.classList.add("banner-party-active");
+            if (headlineEl) {
+              headlineEl.className = "font-pixel-en headline-party-active headline-en-compensated";
+              headlineEl.textContent = "It’s party time!";
+            }
+            if (subpillEl) {
+              subpillEl.className = "banner-pill-anchor";
+              subpillEl.textContent = "聖誕聯歡 BBQ 正式開始！";
+            }
+          }
+        }
+        return;
+      }
+
+      lastBannerMode = "countdown";
+      bannerCard?.classList.remove("banner-party-active", "banner-farewell-active");
+      activeBox.classList.remove("hidden");
+      partyBanner.classList.add("hidden");
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    window.saveTargetDatetime = async function() {
+      const val = document.getElementById("target-datetime-input").value;
+      if (!val) return;
+      targetIsoString = val;
+      safeStorage.set("xmas2026_target_date", targetIsoString);
+      lastBannerMode = "";
+      updateCountdown();
+
+      if (rtdb) {
+        try {
+          await set(ref(rtdb, "meta/targetIsoString"), targetIsoString);
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+      showToast("已更新活動日期");
+      switchView("welcome");
+    };
+
+    window.resetTargetDatetime = async function() {
+      targetIsoString = DEFAULT_TARGET_DATE;
+      document.getElementById("target-datetime-input").value = targetIsoString;
+      safeStorage.set("xmas2026_target_date", targetIsoString);
+      lastBannerMode = "";
+      updateCountdown();
+
+      if (rtdb) {
+        try {
+          await set(ref(rtdb, "meta/targetIsoString"), targetIsoString);
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+      showToast("已重設為 12/19");
+    };
+
+    // ==================== FIREBASE REALTIME DATABASE SYNC ====================
+    async function initRealtimeDatabase() {
+      try {
+        const app = initializeApp({ databaseURL: RTDB_URL });
+        rtdb = getDatabase(app);
+
+        let hasReceivedServerData = false;
+        const markConnected = () => {
+          hasReceivedServerData = true;
+          setSyncStatus("synced", "已駁線");
+        };
+
+        onValue(ref(rtdb, ".info/connected"), (snap) => {
+          if (snap.val() === true) {
+            markConnected();
+          } else if (hasReceivedServerData) {
+            setSyncStatus("offline", "斷咗線");
+          }
+        });
+
+        const handleDbError = (err) => {
+          console.warn("Firebase RTDB listener error:", err);
+          setSyncStatus("synced", "已駁線");
+        };
+
+        const partiesSnap = await get(ref(rtdb, "parties"));
+        markConnected();
+        if (!partiesSnap.exists()) {
+          const initialPartiesObj = {};
+          DEFAULT_PARTIES.forEach(p => { initialPartiesObj[p.id] = p; });
+          await set(ref(rtdb, "parties"), initialPartiesObj);
+        }
+
+        onValue(ref(rtdb, "parties"), (snap) => {
+          markConnected();
+          const val = snap.val();
+          if (val) {
+            const mergedMap = new Map(DEFAULT_PARTIES.map(p => [p.id, { ...p }]));
+            Object.values(val).forEach(p => {
+              if (p && p.id) {
+                const norm = normalizePartyName(p);
+                mergedMap.set(norm.id, { ...(mergedMap.get(norm.id) || {}), ...norm });
+              }
+            });
+            appState.parties = Array.from(mergedMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99));
+            saveLocalData();
+            renderAll();
+          }
+        }, handleDbError);
+
+        onValue(ref(rtdb, "users"), async (snap) => {
+          markConnected();
+          const val = snap.val();
+          const remoteUsers = val ? Object.values(val) : [];
+          if (activeUserId && activeUserName && !remoteUsers.some(u => u.id === activeUserId)) {
+            remoteUsers.push({
+              id: activeUserId,
+              name: activeUserName,
+              iconId: activeIconId || PIXEL_ICONS[0].id,
+              partyId: activePartyId || "",
+              updatedAt: Date.now()
+            });
+          }
+          appState.users = remoteUsers;
+          if (appState.users.length === 0 && !activeUserId && !activeUserName) {
+            await clearAllDataWhenRosterEmpty(false);
+            return;
+          }
+          saveLocalData();
+          renderAll();
+        }, handleDbError);
+
+        onValue(ref(rtdb, "wishes"), (snap) => {
+          markConnected();
+          const val = snap.val();
+          const rows = val ? Object.values(val).map(w => ({
+            ...w,
+            name: w.name === "剪刀" ? "較剪" : w.name,
+            status: normalizeWishStatus(w.status)
+          })) : [];
+          rows.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          appState.wishes = rows;
+          saveLocalData();
+          renderAll();
+          if (appState.myOrdersOnly && !appState.partyOrdersMode) {
+            checkAndCelebratePersonalAllDone(false);
+          }
+        }, handleDbError);
+
+        onValue(ref(rtdb, "receipts"), (snap) => {
+          markConnected();
+          const val = snap.val();
+          const rows = val ? Object.values(val) : [];
+          rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          appState.receipts = rows;
+          saveLocalData();
+          renderAll();
+        }, handleDbError);
+
+        onValue(ref(rtdb, "meta/targetIsoString"), (snap) => {
+          markConnected();
+          const remoteDate = snap.val();
+          if (remoteDate && typeof remoteDate === "string") {
+            targetIsoString = remoteDate;
+            safeStorage.set("xmas2026_target_date", targetIsoString);
+            const inp = document.getElementById("target-datetime-input");
+            if (inp) inp.value = targetIsoString;
+            lastBannerMode = "";
+            updateCountdown();
+          }
+        }, handleDbError);
+      } catch (err) {
+        console.warn("Firebase RTDB offline fallback:", err);
+        setSyncStatus("synced", "已駁線");
+      }
+    }
+
+    // ==================== PARTY HEADCOUNT ADJUST ====================
+    window.adjustPartyCount = async function(partyId, field, delta) {
+      const target = appState.parties.find(p => p.id === partyId);
+      if (!target) return;
+
+      const curAdults = Number(target.adults) || 0;
+      const curKids = Number(target.kids) || 0;
+
+      if (field === "adults") {
+        const nextAdults = Math.max(0, curAdults + delta);
+        if (nextAdults === 0 && curKids > 0) {
+          showToast("小朋友唔可以單獨到場，要先清走小朋友！");
+          return;
+        }
+        target.adults = nextAdults;
+      } else {
+        const nextKids = Math.max(0, curKids + delta);
+        if (nextKids > 0 && curAdults === 0) {
+          showToast("小朋友唔可以單獨到場，請先加返大朋友！");
+          return;
+        }
+        target.kids = nextKids;
+      }
+
+      saveLocalData();
+      renderAll();
+
+      if (rtdb) {
+        try {
+          await set(ref(rtdb, `parties/${partyId}`), target);
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+    };
+
+    // ==================== SHOPPING LIST FILTERS & BIDIRECTIONAL LINKING ====================
+    function getPersonalAllDoneSignature() {
+      const myAllOrders = appState.wishes.filter(isWishAssignedToCurrentUser);
+      if (myAllOrders.length === 0) return "";
+      if (!myAllOrders.every(item => normalizeWishStatus(item.status) === "起貨")) return "";
+      return myAllOrders.map(item => item.id).sort().join("|");
+    }
+
+    function checkAndCelebratePersonalAllDone(forceTrigger = false) {
+      const sig = getPersonalAllDoneSignature();
+      if (!sig) {
+        lastCelebratedPersonalSig = "";
+        return;
+      }
+      if (forceTrigger || sig !== lastCelebratedPersonalSig) {
+        lastCelebratedPersonalSig = sig;
+        showToast("全部齊貨！擸齊嘢即撇！");
+      }
+    }
+
+    window.setShoppingFilter = function(statusKey) {
+      appState.shoppingFilter = statusKey;
+      document.querySelectorAll(".sfilter-btn").forEach(btn => {
+        if (btn.dataset.sfilter === statusKey) {
+          btn.classList.add("ring-2", "ring-[#fbbf24]");
+        } else {
+          btn.classList.remove("ring-2", "ring-[#fbbf24]");
+        }
+      });
+      renderShoppingView();
+    };
+
+    window.setCategoryFilter = function(catKey) {
+      appState.categoryFilter = catKey;
+      document.querySelectorAll(".cfilter-btn").forEach(btn => {
+        if (btn.dataset.cfilter === catKey) {
+          btn.classList.add("bg-[#074752]", "text-white");
+          btn.classList.remove("bg-white", "text-[#074752]");
+        } else {
+          btn.classList.remove("bg-[#074752]", "text-white");
+          btn.classList.add("bg-white", "text-[#074752]");
+        }
+      });
+      renderShoppingView();
+    };
+
+    window.toggleMyOrdersFilter = function() {
+      if (!appState.myOrdersOnly) {
+        if (!activeUserId || !activeUserName) {
+          showToast("響咗朵先睇到自己認頭柯打！");
+          return;
+        }
+        appState.myOrdersOnly = true;
+        appState.partyOrdersMode = false;
+      } else {
+        appState.myOrdersOnly = false;
+        appState.partyOrdersMode = false;
+      }
+      activeDeleteShopId = null;
+      activeReleaseMyOrderId = null;
+      setShoppingFilter("ALL");
+      setCategoryFilter("ALL");
+
+      // If another user marked all of current user's items as 起貨 in 堂口柯打 while away, pop up upon entering 認頭柯打
+      if (appState.myOrdersOnly && !appState.partyOrdersMode) {
+        checkAndCelebratePersonalAllDone(false);
+      }
+    };
+
+    window.togglePartyOrdersMode = function() {
+      if (!appState.myOrdersOnly) return;
+      activeDeleteShopId = null;
+      activeReleaseMyOrderId = null;
+      if (appState.partyOrdersMode) {
+        // Clicking [乜乜堂] inside 堂口柯打 returns to personal 認頭柯打 & turns button back light
+        appState.partyOrdersMode = false;
+        renderShoppingView();
+        checkAndCelebratePersonalAllDone(true);
+        return;
+      }
+      appState.partyOrdersMode = true;
+      renderShoppingView();
+    };
+
+    window.handleMyOrdersBack = function() {
+      // Pressing [↩] in either 堂口柯打 or 認頭柯打 jumps straight back to 辦貨單
+      appState.myOrdersOnly = false;
+      appState.partyOrdersMode = false;
+      activeDeleteShopId = null;
+      activeReleaseMyOrderId = null;
+      setShoppingFilter("ALL");
+      setCategoryFilter("ALL");
+    };
+
+    function isWishAssignedToCurrentUser(w) {
+      if (!activeUserId && !activeUserName) return false;
+      if (activeUserId && w.assigneeId === activeUserId) return true;
+      if (!w.assigneeId && activeUserName && (w.assigneeName || "").trim().toLowerCase() === activeUserName.trim().toLowerCase()) {
+        return true;
+      }
+      return false;
+    }
+
+    function isWishAssignedToCurrentParty(w) {
+      if (!activePartyId) return isWishAssignedToCurrentUser(w);
+      const partyMembers = appState.users.filter(u => u.partyId === activePartyId);
+      const partyUserIds = new Set(partyMembers.map(u => u.id).filter(Boolean));
+      const partyUserNames = new Set(
+        partyMembers.map(u => (u.name || "").trim().toLowerCase()).filter(Boolean)
+      );
+      if (activeUserId) partyUserIds.add(activeUserId);
+      if (activeUserName) partyUserNames.add(activeUserName.trim().toLowerCase());
+
+      if (w.assigneeId && partyUserIds.has(w.assigneeId)) return true;
+      if (!w.assigneeId && w.assigneeName && partyUserNames.has(w.assigneeName.trim().toLowerCase())) {
+        return true;
+      }
+      return false;
+    }
+
+    // Two-step confirmation for removing item in 認頭柯打 / 堂口柯打 (exact same full-row overlay style as 辦貨單)
+    window.handleMyOrderRemoveTap = async function(id, event) {
+      if (event) event.stopPropagation();
+
+      if (activeReleaseMyOrderId !== id) {
+        activeReleaseMyOrderId = id;
+        clearTimeout(releaseMyOrderTimer);
+        releaseMyOrderTimer = setTimeout(() => {
+          if (activeReleaseMyOrderId === id) {
+            activeReleaseMyOrderId = null;
+            renderShoppingView();
+          }
+        }, 3000);
+        renderShoppingView();
+        return;
+      }
+
+      clearTimeout(releaseMyOrderTimer);
+      activeReleaseMyOrderId = null;
+      await window.releaseWishToPool(id, event);
+    };
+
+    window.releaseWishToPool = async function(id, event) {
+      if (event) event.stopPropagation();
+      const target = appState.wishes.find(w => w.id === id);
+      if (!target) return;
+
+      target.status = "懸空";
+      target.assigneeId = "";
+      target.assigneeName = "";
+      target.qty = 0;
+
+      saveLocalData();
+      renderAll();
+      showToast("已抽起放返懸空！");
+
+      if (rtdb) {
+        try {
+          await update(ref(rtdb, `wishes/${id}`), {
+            status: "懸空",
+            assigneeId: "",
+            assigneeName: "",
+            qty: 0
+          });
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+    };
+
+    window.updateWishStatus = async function(id, nextStatus) {
+      const target = appState.wishes.find(w => w.id === id);
+      if (!target) return;
+
+      const normalizedStatus = normalizeWishStatus(nextStatus);
+      let nextAssigneeId = target.assigneeId || "";
+      let nextAssigneeName = target.assigneeName || "";
+
+      if (normalizedStatus === "懸空") {
+        nextAssigneeId = "";
+        nextAssigneeName = "";
+      } else if ((normalizedStatus === "認頭" || normalizedStatus === "起貨") && !nextAssigneeId && !nextAssigneeName) {
+        if (activeUserId && activeUserName) {
+          nextAssigneeId = activeUserId;
+          nextAssigneeName = activeUserName;
+          const actionWord = normalizedStatus === "起貨" ? "起貨" : "認頭";
+          showToast(`已自動填上「${activeUserName}」${actionWord}`);
+        } else {
+          showToast("響咗朵先認頭，或者直接喺右邊揀人！");
+          renderShoppingView();
+          return;
+        }
+      }
+
+      target.status = normalizedStatus;
+      target.assigneeId = nextAssigneeId;
+      target.assigneeName = nextAssigneeName;
+
+      saveLocalData();
+      renderShoppingView();
+
+      if (rtdb) {
+        try {
+          await update(ref(rtdb, `wishes/${id}`), {
+            status: normalizedStatus,
+            assigneeId: nextAssigneeId,
+            assigneeName: nextAssigneeName
+          });
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+    };
+
+    window.toggleMyOrderQuickStatus = async function(id, event) {
+      if (event) event.stopPropagation();
+
+      if (activeReleaseMyOrderId === id) {
+        clearTimeout(releaseMyOrderTimer);
+        activeReleaseMyOrderId = null;
+        await window.releaseWishToPool(id, event);
+        return;
+      }
+
+      if (activeReleaseMyOrderId !== null) {
+        clearTimeout(releaseMyOrderTimer);
+        activeReleaseMyOrderId = null;
+        renderShoppingView();
+        return;
+      }
+
+      const target = appState.wishes.find(w => w.id === id);
+      if (!target) return;
+
+      const curStatus = normalizeWishStatus(target.status);
+      const nextStatus = curStatus === "起貨" ? "認頭" : "起貨";
+
+      target.status = nextStatus;
+      saveLocalData();
+      renderShoppingView();
+
+      if (nextStatus === "起貨") {
+        const scopeOrders = appState.partyOrdersMode
+          ? appState.wishes.filter(isWishAssignedToCurrentParty)
+          : appState.wishes.filter(isWishAssignedToCurrentUser);
+        if (scopeOrders.length > 0 && scopeOrders.every(item => normalizeWishStatus(item.status) === "起貨")) {
+          if (!appState.partyOrdersMode) {
+            lastCelebratedPersonalSig = getPersonalAllDoneSignature();
+          }
+          showToast("全部齊貨！擸齊嘢即撇！");
+        }
+      } else {
+        lastCelebratedPersonalSig = getPersonalAllDoneSignature();
+      }
+
+      if (rtdb) {
+        try {
+          await update(ref(rtdb, `wishes/${id}`), {
+            status: nextStatus
+          });
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+    };
+
+    window.adjustWishQty = async function(id, delta) {
+      const target = appState.wishes.find(w => w.id === id);
+      if (!target) return;
+      const nextQty = Math.max(0, (Number(target.qty) || 0) + delta);
+      target.qty = nextQty;
+      saveLocalData();
+      renderShoppingView();
+
+      if (rtdb) {
+        try {
+          await update(ref(rtdb, `wishes/${id}`), { qty: nextQty });
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+    };
+
+    window.updateWishAssignee = async function(id, selectedUserId) {
+      const target = appState.wishes.find(w => w.id === id);
+      const currentSt = target ? normalizeWishStatus(target.status) : "懸空";
+
+      if (currentSt === "起貨" && !selectedUserId) {
+        showToast("起貨項目必須有人認頭！");
+        renderShoppingView();
+        return;
+      }
+
+      const nextAssigneeId = selectedUserId || "";
+      const nextAssigneeName = nextAssigneeId ? getUserNameById(nextAssigneeId) : "";
+      let nextStatus = currentSt;
+      if (nextAssigneeId && nextStatus === "懸空") nextStatus = "認頭";
+      else if (!nextAssigneeId && nextStatus === "認頭") nextStatus = "懸空";
+
+      if (target) {
+        target.assigneeId = nextAssigneeId;
+        target.assigneeName = nextAssigneeName;
+        target.status = nextStatus;
+      }
+
+      saveLocalData();
+      renderShoppingView();
+
+      if (rtdb) {
+        try {
+          await update(ref(rtdb, `wishes/${id}`), {
+            assigneeId: nextAssigneeId,
+            assigneeName: nextAssigneeName,
+            status: nextStatus
+          });
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+    };
+
+    window.handleShopRowTap = function(id, event) {
+      if (event) event.stopPropagation();
+      if (activeDeleteShopId === id) {
+        window.deleteWishItem(id, event);
+        return;
+      }
+      if (activeDeleteShopId !== null) {
+        activeDeleteShopId = null;
+        renderShoppingView();
+        return;
+      }
+      activeDeleteShopId = id;
+      renderShoppingView();
+    };
+
+    window.handleReceiptRowTap = function(id, event) {
+      if (event) event.stopPropagation();
+      if (activeDeleteReceiptId !== null) {
+        activeDeleteReceiptId = null;
+        renderSummaryView();
+        return;
+      }
+      activeDeleteReceiptId = id;
+      renderSummaryView();
+    };
+
+    document.addEventListener("pointerdown", (e) => {
+      if (!activeDeleteShopId && !activeDeleteReceiptId && !activeReleaseMyOrderId) return;
+      if (e.target.closest("[data-delete-row]") || e.target.closest("button") || e.target.closest("select")) return;
+      activeDeleteShopId = null;
+      activeDeleteReceiptId = null;
+      if (activeReleaseMyOrderId) {
+        clearTimeout(releaseMyOrderTimer);
+        activeReleaseMyOrderId = null;
+      }
+      renderShoppingView();
+      renderSummaryView();
+    });
+
+    window.deleteWishItem = async function(id, event) {
+      if (event) event.stopPropagation();
+      activeDeleteShopId = null;
+      appState.wishes = appState.wishes.filter(w => w.id !== id);
+      saveLocalData();
+      renderAll();
+
+      showToast("睇過？一般貨色！");
+
+      if (rtdb) {
+        try {
+          await remove(ref(rtdb, `wishes/${id}`));
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+    };
+
+    // ==================== RECEIPTS & AI OCR ====================
+    window.handleLockedReceiptFormTap = function() {
+      showToast("響咗朵先飛紙過嚟！");
+    };
+
+    function syncReceiptPayerAndParty() {
+      const payerSel = document.getElementById("receipt-payer-select");
+      const partySel = document.getElementById("receipt-party-select");
+      const amtInput = document.getElementById("receipt-amount-input");
+      const noteInput = document.getElementById("receipt-note-input");
+      const lockShield = document.getElementById("receipt-form-lock-shield");
+      if (!payerSel || !partySel || !amtInput || !noteInput) return;
+
+      const isLoggedIn = Boolean(activeUserId && activeUserName);
+      const dedupedUsers = getDeduplicatedUsers();
+      const prevPayerVal = payerSel.value;
+
+      if (!isLoggedIn) {
+        payerSel.innerHTML = `<option value="">-- 揀墊數人 --</option>`;
+        payerSel.value = "";
+        payerSel.disabled = true;
+        payerSel.classList.add("bg-slate-100/80", "text-slate-400", "cursor-not-allowed");
+        payerSel.classList.remove("text-[#074752]");
+
+        partySel.innerHTML = `<option value="">-- 自動跟隨 --</option>`;
+        partySel.value = "";
+        partySel.disabled = true;
+        partySel.classList.add("bg-slate-100/80", "text-slate-400", "cursor-not-allowed");
+        partySel.classList.remove("bg-[#E0F7F8]/70", "text-[#074752]");
+
+        amtInput.value = "";
+        amtInput.disabled = true;
+        amtInput.classList.add("bg-slate-100/80", "text-slate-400", "cursor-not-allowed");
+
+        noteInput.value = "";
+        noteInput.disabled = true;
+        noteInput.classList.add("bg-slate-100/80", "text-slate-400", "cursor-not-allowed");
+
+        lockShield?.classList.remove("hidden");
+        return;
+      }
+
+      lockShield?.classList.add("hidden");
+      payerSel.disabled = false;
+      payerSel.classList.remove("bg-slate-100/80", "text-slate-400", "cursor-not-allowed");
+      payerSel.classList.add("text-[#074752]");
+
+      partySel.disabled = true;
+      partySel.classList.remove("bg-slate-100/80", "text-slate-400");
+      partySel.classList.add("bg-[#E0F7F8]/70", "text-[#074752]", "cursor-not-allowed");
+
+      amtInput.disabled = false;
+      amtInput.classList.remove("bg-slate-100/80", "text-slate-400", "cursor-not-allowed");
+
+      noteInput.disabled = false;
+      noteInput.classList.remove("bg-slate-100/80", "text-slate-400", "cursor-not-allowed");
+
+      if (dedupedUsers.length === 0) {
+        payerSel.innerHTML = `<option value="${escapeAttr(activeUserId)}">${escapeHtml(activeUserName)}</option>`;
+      } else {
+        payerSel.innerHTML = `<option value="">-- 揀墊數人 --</option>` +
+          dedupedUsers.map(u => `<option value="${escapeAttr(u.id)}">${escapeHtml(u.name)}</option>`).join("");
+      }
+
+      if (prevPayerVal && [...payerSel.options].some(o => o.value === prevPayerVal)) {
+        payerSel.value = prevPayerVal;
+      } else if ([...payerSel.options].some(o => o.value === activeUserId)) {
+        payerSel.value = activeUserId;
+      }
+
+      partySel.innerHTML = `<option value="">-- 自動跟隨 --</option>` +
+        appState.parties.map(p => `<option value="${escapeAttr(p.id)}">${escapeHtml(p.name)}</option>`).join("");
+
+      onReceiptPayerChange();
+    }
+
+    window.onReceiptPayerChange = function() {
+      const payerSel = document.getElementById("receipt-payer-select");
+      const partySel = document.getElementById("receipt-party-select");
+      if (!payerSel || !partySel) return;
+
+      const chosenUserId = payerSel.value;
+      const userObj = appState.users.find(u => u.id === chosenUserId);
+      const targetPartyId = userObj?.partyId || (chosenUserId === activeUserId ? activePartyId : "");
+
+      if (targetPartyId && [...partySel.options].some(o => o.value === targetPartyId)) {
+        partySel.value = targetPartyId;
+      } else {
+        partySel.value = "";
+      }
+    };
+
+    window.triggerReceiptPhotoPick = function() {
+      if (!activeUserId || !activeUserName) {
+        showToast("響咗朵先飛紙過嚟！");
+        return;
+      }
+      document.getElementById("receipt-photo-input")?.click();
+    };
+
+    window.syncReceiptClearBtns = function() {
+      const amtInput = document.getElementById("receipt-amount-input");
+      const amtBtn = document.getElementById("clear-receipt-amount-btn");
+      if (amtInput && amtBtn) {
+        if (!amtInput.disabled && amtInput.value && amtInput.value.length > 0) amtBtn.classList.remove("hidden");
+        else amtBtn.classList.add("hidden");
+      }
+
+      const noteInput = document.getElementById("receipt-note-input");
+      const noteBtn = document.getElementById("clear-receipt-note-btn");
+      if (noteInput && noteBtn) {
+        if (!noteInput.disabled && noteInput.value && noteInput.value.length > 0) noteBtn.classList.remove("hidden");
+        else noteBtn.classList.add("hidden");
+      }
+    };
+
+    window.clearReceiptField = function(inputId) {
+      const inp = document.getElementById(inputId);
+      if (!inp || inp.disabled) return;
+      inp.value = "";
+      syncReceiptClearBtns();
+      inp.focus();
+    };
+
+    function compressReceiptImage(file, maxWidth = 850, quality = 0.74) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function parseAiJsonResponse(rawText) {
+      if (!rawText) return null;
+      const cleaned = rawText.replace(/```json|```/gi, "").trim();
+      const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) return null;
+      return JSON.parse(jsonMatch[0]);
+    }
+
+    async function callOpenRouterVision(apiKey, scanDataUrl, promptText) {
+      const freeVisionModels = [
+        "qwen/qwen2.5-vl-72b-instruct:free",
+        "google/gemma-3-27b-it:free",
+        "openrouter/free"
+      ];
+
+      for (const model of freeVisionModels) {
+        try {
+          const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${apiKey}`,
+              "Content-Type": "application/json",
+              "X-Title": "2026 Xmas BBQ"
+            },
+            body: JSON.stringify({
+              model,
+              temperature: 0.1,
+              messages: [{
+                role: "user",
+                content: [
+                  { type: "text", text: promptText },
+                  { type: "image_url", image_url: { url: scanDataUrl } }
+                ]
+              }]
+            })
+          });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const reply = data?.choices?.[0]?.message?.content || "";
+          const parsed = parseAiJsonResponse(reply);
+          if (parsed && (parsed.total || parsed.store)) return parsed;
+        } catch (err) {
+          console.warn(`OpenRouter model ${model} failed:`, err);
+        }
+      }
+      return null;
+    }
+
+    async function callGeminiVision(apiKey, scanDataUrl, promptText) {
+      const base64Data = scanDataUrl.split(",")[1] || "";
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: promptText },
+                { inline_data: { mime_type: "image/jpeg", data: base64Data } }
+              ]
+            }]
+          })
+        }
+      );
+      if (!res.ok) return null;
+      const json = await res.json();
+      const reply = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      return parseAiJsonResponse(reply);
+    }
+
+    async function runAiReceiptScan(scanDataUrl, targetAmtId = "receipt-amount-input", targetNoteId = "receipt-note-input", overwriteExisting = false) {
+      const apiKey = resolveAiApiKey();
+      if (!apiKey) return;
+
+      const statusEl = document.getElementById("receipt-ocr-status");
+      const amtInput = document.getElementById(targetAmtId);
+      const noteInput = document.getElementById(targetNoteId);
+      if (!amtInput || !noteInput) return;
+      if (statusEl && targetAmtId === "receipt-amount-input") statusEl.classList.remove("hidden");
+
+      const promptText =
+        '你係香港收據識別助手。請從呢張收據或外賣平台訂單截圖抽取：(1) 真正商店或餐廳名稱（忽略手機頂部時間電量、返回制及 foodpanda/Keeta/Deliveroo 等平台標題）；(2) 最終實際付款總銀碼（如有優惠折扣，必須取折實後最終實付金額，例如 96.3，唔好取折扣前原價 154）。只回覆純 JSON 格式，唔好加任何解釋：{"store":"店名","total":96.3}';
+
+      try {
+        const parsed = apiKey.startsWith("AIza")
+          ? await callGeminiVision(apiKey, scanDataUrl, promptText)
+          : await callOpenRouterVision(apiKey, scanDataUrl, promptText);
+
+        if (!parsed) return;
+
+        let filled = 0;
+        const totalNum = Number(parsed.total);
+        if (!isNaN(totalNum) && totalNum > 0 && (overwriteExisting || !amtInput.value)) {
+          amtInput.value = totalNum;
+          filled++;
+        }
+        const storeStr = String(parsed.store || "").trim();
+        if (storeStr && (overwriteExisting || !noteInput.value)) {
+          noteInput.value = storeStr;
+          filled++;
+        }
+        if (targetAmtId === "receipt-amount-input") syncReceiptClearBtns();
+        if (filled > 0) {
+          showToast("AI 已自動填好店名及實付銀碼！");
+        }
+      } catch (err) {
+        console.warn("AI receipt scan skipped:", err);
+      } finally {
+        if (statusEl && targetAmtId === "receipt-amount-input") statusEl.classList.add("hidden");
+      }
+    }
+
+    window.onReceiptPhotoSelected = async function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const previewEl = document.getElementById("receipt-photo-preview");
+      const thumbEl = document.getElementById("receipt-thumb-img");
+
+      try {
+        const [storageDataUrl, scanDataUrl] = await Promise.all([
+          compressReceiptImage(file, 850, 0.74),
+          compressReceiptImage(file, 1280, 0.85)
+        ]);
+        pendingReceiptPhoto = storageDataUrl;
+        thumbEl.src = storageDataUrl;
+        previewEl.classList.remove("hidden");
+        showToast("收到你張底單");
+        runAiReceiptScan(scanDataUrl);
+      } catch {
+        showToast("未能讀取相片，請再試一次");
+      } finally {
+        event.target.value = "";
+      }
+    };
+
+    window.previewPendingReceiptPhoto = function() {
+      if (!pendingReceiptPhoto) return;
+      document.getElementById("photo-modal-title").textContent = "已附上收據預覽";
+      document.getElementById("photo-modal-img").src = pendingReceiptPhoto;
+      document.getElementById("photo-modal").classList.remove("hidden");
+    };
+
+    window.clearReceiptPhoto = function() {
+      pendingReceiptPhoto = "";
+      document.getElementById("receipt-photo-preview").classList.add("hidden");
+      document.getElementById("receipt-thumb-img").src = "";
+      document.getElementById("receipt-ocr-status")?.classList.add("hidden");
+    };
+
+    document.getElementById("receipt-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeUserId || !activeUserName) {
+        showToast("響咗朵先飛紙過嚟！");
+        return;
+      }
+
+      const payerId = document.getElementById("receipt-payer-select").value;
+      const partyId = document.getElementById("receipt-party-select").value;
+      const amount = parseFloat(document.getElementById("receipt-amount-input").value);
+      const note = document.getElementById("receipt-note-input").value.trim();
+
+      const buyerObj = appState.users.find(u => u.id === payerId);
+      const payerName = buyerObj ? buyerObj.name : (payerId === activeUserId ? activeUserName : "");
+
+      if (!payerId || !payerName || !partyId || isNaN(amount) || amount <= 0 || !note) {
+        showToast("請填妥墊數人、有效銀碼及備註");
+        return;
+      }
+
+      const receiptObj = {
+        id: `r_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        payerId,
+        payerName,
+        partyId,
+        amount: Math.round(amount * 100) / 100,
+        note,
+        photoBase64: pendingReceiptPhoto || "",
+        createdAt: Date.now()
+      };
+
+      document.getElementById("receipt-amount-input").value = "";
+      document.getElementById("receipt-note-input").value = "";
+      syncReceiptClearBtns();
+      clearReceiptPhoto();
+
+      appState.receipts.unshift(receiptObj);
+      saveLocalData();
+      renderAll();
+      showToast(`已入數：${payerName} $${formatAmt(amount)}`);
+
+      if (rtdb) {
+        try {
+          await set(ref(rtdb, `receipts/${receiptObj.id}`), receiptObj);
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+    });
+
+    // ==================== EDIT RECEIPT (WITH SYMMETRICAL 10PX ✕ SPACING) ====================
+    function syncEditReceiptPhotoUI() {
+      const actionsWrap = document.getElementById("edit-receipt-photo-actions");
+      const hasPhotoBox = document.getElementById("edit-receipt-has-photo");
+      const noPhotoBox = document.getElementById("edit-receipt-no-photo");
+      const thumbImg = document.getElementById("edit-receipt-thumb-img");
+      const btnText = document.getElementById("edit-receipt-photo-btn-text");
+      const removeBtn = document.getElementById("edit-receipt-remove-photo-btn");
+      if (!hasPhotoBox || !noPhotoBox || !thumbImg || !btnText) return;
+
+      if (editingReceiptPhoto) {
+        thumbImg.src = editingReceiptPhoto;
+        hasPhotoBox.classList.remove("hidden");
+        noPhotoBox.classList.add("hidden");
+        btnText.textContent = "換單";
+        removeBtn?.classList.remove("hidden");
+        actionsWrap?.classList.remove("pr-2.5");
+      } else {
+        thumbImg.src = "";
+        hasPhotoBox.classList.add("hidden");
+        noPhotoBox.classList.remove("hidden");
+        btnText.textContent = "補單";
+        removeBtn?.classList.add("hidden");
+        actionsWrap?.classList.add("pr-2.5");
+      }
+    }
+
+    window.triggerEditReceiptPhotoPick = function() {
+      document.getElementById("edit-receipt-photo-input")?.click();
+    };
+
+    window.onEditReceiptPhotoSelected = async function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const [storageDataUrl, scanDataUrl] = await Promise.all([
+          compressReceiptImage(file, 850, 0.74),
+          compressReceiptImage(file, 1280, 0.85)
+        ]);
+        editingReceiptPhoto = storageDataUrl;
+        syncEditReceiptPhotoUI();
+        showToast("收到你張底單，記得撳執正筆數！");
+        runAiReceiptScan(scanDataUrl, "edit-receipt-amount", "edit-receipt-note", false);
+      } catch {
+        showToast("未能讀取相片，請再試一次");
+      } finally {
+        event.target.value = "";
+      }
+    };
+
+    window.removeEditReceiptPhoto = function() {
+      editingReceiptPhoto = "";
+      syncEditReceiptPhotoUI();
+      showToast("已經抹走咗喇，記得撳執正筆數！");
+    };
+
+    window.previewEditingReceiptPhoto = function() {
+      if (!editingReceiptPhoto) return;
+      const noteVal = document.getElementById("edit-receipt-note")?.value || "底單預覽";
+      const amtVal = document.getElementById("edit-receipt-amount")?.value || "";
+      document.getElementById("photo-modal-title").textContent = amtVal ? `${noteVal} - $${amtVal}` : noteVal;
+      document.getElementById("photo-modal-img").src = editingReceiptPhoto;
+      document.getElementById("photo-modal").classList.remove("hidden");
+    };
+
+    window.openEditReceiptModal = function(id, event) {
+      if (event) event.stopPropagation();
+      activeDeleteReceiptId = null;
+      const target = appState.receipts.find(r => r.id === id);
+      if (!target) return;
+
+      document.getElementById("edit-receipt-id").value = target.id;
+      document.getElementById("edit-receipt-amount").value = Number(target.amount) || 0;
+      document.getElementById("edit-receipt-note").value = target.note || "";
+
+      editingReceiptPhoto = target.photoBase64 || "";
+      syncEditReceiptPhotoUI();
+
+      const payerSel = document.getElementById("edit-receipt-payer");
+      const dedupedUsers = getDeduplicatedUsers();
+      const currentName = getUserNameById(target.payerId, target.payerName);
+
+      let payerOpts = dedupedUsers.map(u => {
+        const isSel = (target.payerId && u.id === target.payerId) ||
+          (!target.payerId && currentName && u.name.toLowerCase() === currentName.toLowerCase());
+        return `<option value="${escapeAttr(u.id)}" data-name="${escapeAttr(u.name)}" data-party="${escapeAttr(u.partyId || "")}" ${isSel ? "selected" : ""}>${escapeHtml(u.name)}</option>`;
+      });
+
+      const hasMatch = dedupedUsers.some(u =>
+        (target.payerId && u.id === target.payerId) ||
+        (currentName && u.name.toLowerCase() === currentName.toLowerCase())
+      );
+      if (!hasMatch && currentName) {
+        payerOpts.unshift(`<option value="${escapeAttr(target.payerId || "__legacy__")}" data-name="${escapeAttr(currentName)}" data-party="${escapeAttr(target.partyId || "")}" selected>${escapeHtml(currentName)}</option>`);
+      }
+
+      payerSel.innerHTML = payerOpts.join("");
+
+      const partySel = document.getElementById("edit-receipt-party");
+      partySel.innerHTML = appState.parties.map(p =>
+        `<option value="${escapeAttr(p.id)}" ${p.id === target.partyId ? "selected" : ""}>${escapeHtml(p.name)}</option>`
+      ).join("");
+
+      renderSummaryView();
+      const editModal = document.getElementById("edit-receipt-modal");
+      editModal.classList.remove("hidden");
+    };
+
+    window.onEditReceiptPayerChange = function() {
+      const payerSel = document.getElementById("edit-receipt-payer");
+      const partySel = document.getElementById("edit-receipt-party");
+      if (!payerSel || !partySel) return;
+      const selectedOpt = payerSel.options[payerSel.selectedIndex];
+      const userPartyId = selectedOpt?.dataset?.party || "";
+      if (userPartyId && [...partySel.options].some(o => o.value === userPartyId)) {
+        partySel.value = userPartyId;
+      }
+    };
+
+    window.closeEditReceiptModal = function() {
+      editingReceiptPhoto = "";
+      const editModal = document.getElementById("edit-receipt-modal");
+      editModal.classList.add("hidden");
+    };
+
+    document.getElementById("edit-receipt-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("edit-receipt-id").value;
+      const payerSel = document.getElementById("edit-receipt-payer");
+      const selectedOpt = payerSel.options[payerSel.selectedIndex];
+      const selectedVal = payerSel.value;
+      const nextPayerName = (selectedOpt?.dataset?.name || selectedOpt?.textContent || "").trim();
+      const nextPartyId = document.getElementById("edit-receipt-party").value;
+      const nextAmount = parseFloat(document.getElementById("edit-receipt-amount").value);
+      const nextNote = document.getElementById("edit-receipt-note").value.trim();
+
+      if (!nextPayerName || !nextPartyId || isNaN(nextAmount) || nextAmount <= 0 || !nextNote) {
+        showToast("請填妥所有欄位及有效銀碼");
+        return;
+      }
+
+      const target = appState.receipts.find(r => r.id === id);
+      if (!target) return;
+
+      const nextPayerId = (selectedVal && selectedVal !== "__legacy__") ? selectedVal : "";
+      const roundedAmt = Math.round(nextAmount * 100) / 100;
+      const nextPhoto = editingReceiptPhoto || "";
+
+      target.payerName = nextPayerName;
+      target.payerId = nextPayerId;
+      target.partyId = nextPartyId;
+      target.amount = roundedAmt;
+      target.note = nextNote;
+      target.photoBase64 = nextPhoto;
+
+      saveLocalData();
+      renderAll();
+      closeEditReceiptModal();
+      showToast("已執正筆數！");
+
+      if (rtdb) {
+        try {
+          await update(ref(rtdb, `receipts/${id}`), {
+            payerName: nextPayerName,
+            payerId: nextPayerId,
+            partyId: nextPartyId,
+            amount: roundedAmt,
+            note: nextNote,
+            photoBase64: nextPhoto
+          });
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+    });
+
+    window.deleteReceiptItem = async function(id, event) {
+      if (event) event.stopPropagation();
+      activeDeleteReceiptId = null;
+      appState.receipts = appState.receipts.filter(r => r.id !== id);
+      saveLocalData();
+      renderAll();
+
+      showToast("條數勾走咗！");
+
+      if (rtdb) {
+        try {
+          await remove(ref(rtdb, `receipts/${id}`));
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+    };
+
+    window.viewReceiptPhoto = function(id) {
+      const target = appState.receipts.find(r => r.id === id);
+      if (!target || !target.photoBase64) return;
+      const buyer = getUserNameById(target.payerId, target.payerName);
+      document.getElementById("photo-modal-title").textContent = `${target.note} (${buyer}) - $${formatAmt(target.amount)}`;
+      document.getElementById("photo-modal-img").src = target.photoBase64;
+      document.getElementById("photo-modal").classList.remove("hidden");
+    };
+
+    window.closePhotoModal = function() {
+      document.getElementById("photo-modal").classList.add("hidden");
+    };
+
+    // ==================== 3-TIER SORTING ====================
+    function sortAndGroupSimilarItems(items) {
+      const exactCounts = new Map();
+      for (const item of items) {
+        const key = (item.name || "").trim().toLowerCase();
+        exactCounts.set(key, (exactCounts.get(key) || 0) + 1);
+      }
+
+      const enriched = items.map((item, idx) => {
+        const cleanName = (item.name || "").trim().toLowerCase();
+        const catKey = item.category || "misc";
+        const catOrder = WISH_CATEGORIES[catKey]?.order || 99;
+        const cluster = getItemClusterInfo(item.name);
+        const isBought = normalizeWishStatus(item.status) === "起貨";
+        return {
+          ...item,
+          _origIdx: idx,
+          _cleanName: cleanName,
+          _catOrder: catOrder,
+          _clusterKey: cluster.clusterKey,
+          _clusterOrder: cluster.order,
+          _boughtBucket: isBought ? 1 : 0,
+          _dupCount: exactCounts.get(cleanName) || 1
+        };
+      });
+
+      enriched.sort((a, b) => {
+        if (a._boughtBucket !== b._boughtBucket) return a._boughtBucket - b._boughtBucket;
+        if (a._catOrder !== b._catOrder) return a._catOrder - b._catOrder;
+        if (a._clusterOrder !== b._clusterOrder) return a._clusterOrder - b._clusterOrder;
+        if (a._clusterKey !== b._clusterKey) return a._clusterKey.localeCompare(b._clusterKey, "zh-HK");
+        if (a._cleanName !== b._cleanName) return a._cleanName.localeCompare(b._cleanName, "zh-HK");
+        return a._origIdx - b._origIdx;
+      });
+
+      return enriched;
+    }
+
+    window.renderShoppingView = function() {
+      const listEl = document.getElementById("shopping-items-list");
+      const recentEl = document.getElementById("wish-recent-list");
+      const mainTitleEl = document.getElementById("shopping-main-title");
+      const myOrdersBtn = document.getElementById("my-orders-toggle-btn");
+      const myOrdersActionBar = document.getElementById("my-orders-action-bar");
+      const partyOrdersBtn = document.getElementById("party-orders-toggle-btn");
+      const statusTabsEl = document.getElementById("shopping-status-tabs");
+      const subtitleHintEl = document.getElementById("shopping-subtitle-hint");
+
+      if (myOrdersBtn && myOrdersActionBar) {
+        if (appState.myOrdersOnly) {
+          const currentPartyName = appState.parties.find(p => p.id === activePartyId)?.name || "全堂";
+          if (mainTitleEl) mainTitleEl.textContent = appState.partyOrdersMode ? `${currentPartyName}柯打` : "認頭柯打";
+          myOrdersBtn.classList.add("invisible", "pointer-events-none");
+          myOrdersActionBar.classList.remove("hidden");
+          statusTabsEl?.classList.add("hidden");
+          if (subtitleHintEl) subtitleHintEl.textContent = "(輕按切換起貨)";
+
+          if (partyOrdersBtn) {
+            partyOrdersBtn.textContent = currentPartyName;
+            if (appState.partyOrdersMode) {
+              partyOrdersBtn.classList.remove("bg-[#E0F7F8]", "text-[#074752]");
+              partyOrdersBtn.classList.add("bg-[#074752]", "text-white");
+            } else {
+              partyOrdersBtn.classList.remove("bg-[#074752]", "text-white");
+              partyOrdersBtn.classList.add("bg-[#E0F7F8]", "text-[#074752]");
+            }
+          }
+        } else {
+          if (mainTitleEl) mainTitleEl.textContent = "辦貨單";
+          myOrdersBtn.classList.remove("invisible", "pointer-events-none");
+          myOrdersActionBar.classList.add("hidden");
+          statusTabsEl?.classList.remove("hidden");
+          if (subtitleHintEl) subtitleHintEl.textContent = "(輕按項目可刪除)";
+        }
+      }
+
+      const catPool = appState.wishes.filter(w => {
+        if (appState.myOrdersOnly) {
+          if (appState.partyOrdersMode) {
+            if (!isWishAssignedToCurrentParty(w)) return false;
+          } else {
+            if (!isWishAssignedToCurrentUser(w)) return false;
+          }
+        }
+        if (appState.categoryFilter === "ALL") return true;
+        return (w.category || "misc") === appState.categoryFilter;
+      });
+
+      const allCount = catPool.length;
+      const unboughtCount = catPool.filter(w => normalizeWishStatus(w.status) === "懸空").length;
+      const claimedCount = catPool.filter(w => normalizeWishStatus(w.status) === "認頭").length;
+      const boughtCount = catPool.filter(w => normalizeWishStatus(w.status) === "起貨").length;
+
+      document.getElementById("sc-all").textContent = allCount;
+      document.getElementById("sc-unbought").textContent = unboughtCount;
+      document.getElementById("sc-claimed").textContent = claimedCount;
+      document.getElementById("sc-bought").textContent = boughtCount;
+
+      const myPendingCount = appState.wishes.filter(w =>
+        isWishAssignedToCurrentUser(w) && normalizeWishStatus(w.status) === "認頭"
+      ).length;
+      const badge = document.getElementById("nav-unbought-badge");
+      if (myPendingCount > 0) {
+        badge.textContent = myPendingCount;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      if (appState.wishes.length === 0) {
+        recentEl.innerHTML = `<div class="text-xs text-slate-500 text-center py-6 font-bold">暫時未有心水，個個都一般貨色！</div>`;
+      } else {
+        const latestTen = [...appState.wishes].reverse().slice(0, 10);
+        recentEl.innerHTML = latestTen.map(w => {
+          const displayAssignee = getUserNameById(w.assigneeId, w.assigneeName) || "等認頭";
+          const stLabel = normalizeWishStatus(w.status);
+          let tagClass = "bg-[#E0F7F8] text-[#074752]";
+          if (stLabel === "懸空") tagClass = "bg-red-100 text-[#dc2626]";
+          else if (stLabel === "起貨") tagClass = "bg-emerald-100 text-[#16a34a]";
+
+          return `
+            <div class="bg-white border border-[#5EEAD4] px-2.5 py-2 flex items-center justify-between gap-2 w-full text-xs rounded-[4px]">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-bold text-[#074752] truncate">${escapeHtml(w.name)}</span>
+                <span class="text-[11px] font-bold text-[#128292] shrink-0">(${escapeHtml(displayAssignee)})</span>
+              </div>
+              <div class="flex items-center justify-end gap-1.5 shrink-0 ml-auto">
+                <span class="text-[11px] font-black px-1.5 py-0.5 rounded-[4px] ${tagClass}">${stLabel}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const filteredRaw = catPool.filter(w => {
+        if (appState.myOrdersOnly) return true;
+        if (appState.shoppingFilter === "ALL") return true;
+        return normalizeWishStatus(w.status) === appState.shoppingFilter;
+      });
+
+      if (filteredRaw.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-slate-500 text-center py-6 font-bold">成班兄弟等緊你開工，難做嘅唔好做囉！</div>`;
+        return;
+      }
+
+      const filtered = sortAndGroupSimilarItems(filteredRaw);
+      const dedupedUsers = getDeduplicatedUsers();
+
+      // View mode: 認頭柯打 / 堂口柯打 (Smaller w-5 h-5 stepper boxes + w-5 h-5 text-sm red ✕ matching 入數 right-1.5 spacing)
+      if (appState.myOrdersOnly) {
+        listEl.innerHTML = filtered.map(w => {
+          const st = normalizeWishStatus(w.status);
+          const isBought = st === "起貨";
+          const qtyVal = Number(w.qty) || 0;
+          const isConfirmingRelease = activeReleaseMyOrderId === w.id;
+          const assigneeDisplay = getUserNameById(w.assigneeId, w.assigneeName);
+
+          const namePillClass = isBought
+            ? "bg-emerald-100 text-[#16a34a]"
+            : "bg-red-100 text-[#dc2626]";
+
+          return `
+            <div data-delete-row="1" onclick="toggleMyOrderQuickStatus('${w.id}', event)" class="relative overflow-hidden pl-3 pr-1.5 py-2.5 flex items-center justify-between gap-2 w-full cursor-pointer transition-colors bg-white hover:bg-[#E0F7F8]/25">
+              <div class="min-w-0 flex-1 flex items-center gap-1.5 ${isConfirmingRelease ? "opacity-25" : ""}">
+                <span class="inline-block max-w-full truncate px-2.5 py-1 rounded-[5px] text-sm font-black transition-colors ${namePillClass}">
+                  ${escapeHtml(w.name)}
+                </span>
+                ${(appState.partyOrdersMode && assigneeDisplay) ? `<span class="text-[11px] font-bold text-[#128292] shrink-0">(${escapeHtml(assigneeDisplay)})</span>` : ""}
+                ${w._dupCount > 1 ? `<span class="shrink-0 bg-[#fbbf24] text-[#074752] text-[8px] font-black px-1 leading-tight border border-[#074752] rounded-[2px]">重複</span>` : ""}
+              </div>
+
+              <div onclick="event.stopPropagation()" class="flex items-center justify-end shrink-0 ml-auto ${isConfirmingRelease ? "opacity-25 pointer-events-none" : ""}">
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="adjustWishQty('${w.id}', -1)" class="w-5 h-5 border-[1.5px] border-[#074752] bg-white text-[#074752] flex items-center justify-center rounded-[3px] text-[11px] font-black">-</button>
+                  <span class="w-3.5 text-center text-xs font-black text-[#074752] tabular-nums">${qtyVal}</span>
+                  <button type="button" onclick="adjustWishQty('${w.id}', 1)" class="w-5 h-5 border-[1.5px] border-[#074752] bg-[#fbbf24] text-[#074752] flex items-center justify-center rounded-[3px] text-[11px] font-black">+</button>
+                </div>
+                <button type="button" onclick="handleMyOrderRemoveTap('${w.id}', event)" class="ml-1.5 w-5 h-5 text-[#dc2626] hover:text-[#991b1b] font-black text-sm leading-none flex items-center justify-center shrink-0" aria-label="抽起項目" title="抽起項目">✕</button>
+              </div>
+
+              ${isConfirmingRelease ? `
+                <div class="absolute inset-0 bg-red-200/75 backdrop-blur-[1px] flex items-center justify-center z-10">
+                  <span class="text-[#dc2626] font-black text-xs tracking-wider leading-none select-none">抽起佢？</span>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      // View mode: 全場辦貨單 (Right assignee dropdown sized cleanly at w-[112px])
+      listEl.innerHTML = filtered.map(w => {
+        const st = normalizeWishStatus(w.status);
+        let stClass = "bg-red-100 text-[#dc2626] border-[#dc2626]";
+        if (st === "認頭") stClass = "bg-[#E0F7F8] text-[#074752] border-[#128292]";
+        if (st === "起貨") stClass = "bg-emerald-100 text-[#16a34a] border-[#16a34a]";
+
+        const showDel = activeDeleteShopId === w.id;
+        const currentAssigneeName = getUserNameById(w.assigneeId, w.assigneeName);
+        const userOpts = dedupedUsers.map(u => {
+          const isSel = w.assigneeId === u.id || (!w.assigneeId && currentAssigneeName && u.name === currentAssigneeName);
+          return `<option value="${escapeAttr(u.id)}" ${isSel ? "selected" : ""}>${escapeHtml(u.name)}</option>`;
+        }).join("");
+
+        const unclaimedOpt = st === "起貨"
+          ? (dedupedUsers.length === 0 && currentAssigneeName
+              ? `<option value="${escapeAttr(w.assigneeId || "claimed")}" selected>${escapeHtml(currentAssigneeName)}</option>`
+              : "")
+          : `<option value="">等認頭</option>`;
+
+        return `
+          <div data-delete-row="1" onclick="handleShopRowTap('${w.id}', event)" class="relative overflow-hidden px-3 py-2.5 flex items-center justify-between gap-2 w-full cursor-pointer transition-colors ${st === "起貨" ? "bg-slate-50" : "bg-white"}">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <select onclick="event.stopPropagation()" onchange="updateWishStatus('${w.id}', this.value)" class="h-7 border-[1.5px] rounded-[4px] px-1 text-xs font-black shrink-0 ${stClass}">
+                <option value="懸空" ${st === "懸空" ? "selected" : ""}>懸空</option>
+                <option value="認頭" ${st === "認頭" ? "selected" : ""}>認頭</option>
+                <option value="起貨" ${st === "起貨" ? "selected" : ""}>起貨</option>
+              </select>
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="text-sm font-black truncate ${st === "起貨" ? "line-through text-slate-400" : "text-[#074752]"}">
+                  ${escapeHtml(w.name)}
+                </span>
+                ${w._dupCount > 1 ? `<span class="shrink-0 bg-[#fbbf24] text-[#074752] text-[8px] font-black px-1 leading-tight border border-[#074752] rounded-[2px]">重複</span>` : ""}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end shrink-0 ml-auto">
+              <select onclick="event.stopPropagation()" onchange="updateWishAssignee('${w.id}', this.value)" class="h-7 border-[1.5px] border-[#074752] bg-white rounded-[4px] w-[112px] pl-1.5 pr-1 text-xs font-bold shrink-0">
+                ${unclaimedOpt}
+                ${userOpts}
+              </select>
+            </div>
+
+            ${showDel ? `
+              <div class="absolute inset-0 bg-red-200/75 backdrop-blur-[1px] flex items-center justify-center z-10">
+                <span class="text-[#dc2626] font-black text-xs tracking-wider leading-none select-none">抽起佢？</span>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    };
+
+    // ==================== 賬房 & 堂口拆賬 ====================
+    function computePartySettlement() {
+      const { totalAdults } = getHeadcountStats();
+      const totalSpent = appState.receipts.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const perAdult = totalAdults > 0 ? totalSpent / totalAdults : 0;
+
+      const rows = appState.parties.map(p => {
+        const receipts = appState.receipts.filter(r => r.partyId === p.id);
+        const paid = receipts.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+        const share = perAdult * (Number(p.adults) || 0);
+        const diff = paid - share;
+        return { ...p, receipts, paid, share, diff };
+      });
+
+      return { totalAdults, totalSpent, perAdult, rows };
+    }
+
+    function renderSummaryView() {
+      const { totalAdults, totalSpent, perAdult, rows } = computePartySettlement();
+
+      document.getElementById("sum-adults").textContent = totalAdults;
+      document.getElementById("sum-total").textContent = formatAmt(totalSpent);
+      document.getElementById("sum-per-adult").textContent = formatAmt(perAdult);
+
+      // Sub-tab 1: 流水簿
+      const settleListEl = document.getElementById("settlement-items-by-party");
+      if (appState.receipts.length === 0) {
+        settleListEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-6 font-bold">暫時未有數揸手，數簿白紙一張！</div>`;
+      } else {
+        settleListEl.innerHTML = appState.receipts.map(x => {
+          const buyer = getUserNameById(x.payerId, x.payerName);
+          const pName = appState.parties.find(p => p.id === x.partyId)?.name || "";
+          const meta = [buyer, pName].filter(Boolean).join(" · ");
+          const showActions = activeDeleteReceiptId === x.id;
+          return `
+            <div data-delete-row="1" onclick="handleReceiptRowTap('${x.id}', event)" class="relative overflow-hidden px-3 py-2.5 cursor-pointer transition-colors">
+              <div class="flex items-baseline justify-between gap-2 w-full ${showActions ? "opacity-20" : ""}">
+                <div class="text-sm font-black text-[#074752] truncate min-w-0 flex-1">${escapeHtml(x.note)}</div>
+                <span class="text-sm font-black text-[#074752] tabular-nums text-right shrink-0 ml-auto">$${formatAmt(x.amount)}</span>
+              </div>
+              ${meta ? `<div class="text-[11px] text-slate-500 truncate mt-0.5 ${showActions ? "opacity-20" : ""}">${escapeHtml(meta)}</div>` : ""}
+              ${showActions ? `
+                <div class="absolute inset-0 bg-red-200/75 backdrop-blur-[1px] grid grid-cols-2 w-full h-full items-center z-10">
+                  <button type="button" onclick="openEditReceiptModal('${x.id}', event)" class="w-full h-full flex items-center justify-center text-[#074752] font-black text-xs tracking-wider leading-none border-r border-[#074752]/20">
+                    執正佢
+                  </button>
+                  <button type="button" onclick="deleteReceiptItem('${x.id}', event)" class="w-full h-full flex items-center justify-center text-[#dc2626] font-black text-xs tracking-wider leading-none">
+                    抹走佢
+                  </button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Sub-tab 2: 堂口拆賬 (Strict vertical right alignment flush to right border)
+      const partiesListEl = document.getElementById("parties-manage-list");
+      if (partiesListEl) {
+        partiesListEl.innerHTML = rows.map(r => {
+          const recvText = r.diff > 0.05 ? `$${formatAmt(r.diff)}` : "$0";
+          const payText = r.diff < -0.05 ? `$${formatAmt(Math.abs(r.diff))}` : "$0";
+          const boughtHtml = r.receipts.length === 0
+            ? `<div class="text-[11px] text-slate-400 py-1">暫未有墊支記錄</div>`
+            : `<div class="divide-y divide-dashed divide-[#E0F7F8]">${r.receipts.map(x => {
+                const buyer = getUserNameById(x.payerId, x.payerName);
+                return `
+                  <div class="py-1.5 flex items-baseline justify-between gap-2 w-full text-xs">
+                    <div class="min-w-0 flex-1 truncate">
+                      <span class="font-black text-[#074752]">${escapeHtml(x.note)}</span>
+                      ${buyer ? `<span class="text-[10px] text-slate-500 ml-1">(${escapeHtml(buyer)})</span>` : ""}
+                    </div>
+                    <span class="font-black text-[#074752] tabular-nums text-right shrink-0 ml-auto">$${formatAmt(x.amount)}</span>
+                  </div>
+                `;
+              }).join("")}</div>`;
+
+          return `
+            <div class="pixel-box p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2 w-full border-b-2 border-[#E0F7F8] pb-2">
+                <div class="min-w-0 flex-1 truncate">
+                  <span class="text-sm font-black text-[#074752]">${escapeHtml(r.name)}</span>
+                  <span class="text-[11px] font-bold text-[#128292] ml-1">(${Number(r.adults) || 0}大${Number(r.kids) || 0}小)</span>
+                </div>
+                <div class="flex items-center justify-end gap-1.5 text-xs font-black text-[#074752] shrink-0 ml-auto">
+                  <div class="flex items-center gap-1">
+                    <span>大</span>
+                    <button type="button" onclick="adjustPartyCount('${r.id}', 'adults', -1)" class="w-5 h-5 border-[1.5px] border-[#074752] bg-white flex items-center justify-center rounded-[3px] text-[11px]">-</button>
+                    <span class="w-3.5 text-center tabular-nums">${Number(r.adults) || 0}</span>
+                    <button type="button" onclick="adjustPartyCount('${r.id}', 'adults', 1)" class="w-5 h-5 border-[1.5px] border-[#074752] bg-[#fbbf24] flex items-center justify-center rounded-[3px] text-[11px]">+</button>
+                  </div>
+                  <span class="h-4 w-[1.5px] bg-[#128292]/35 mx-0.5 inline-block" aria-hidden="true"></span>
+                  <div class="flex items-center gap-1">
+                    <span>小</span>
+                    <button type="button" onclick="adjustPartyCount('${r.id}', 'kids', -1)" class="w-5 h-5 border-[1.5px] border-[#074752] bg-white flex items-center justify-center rounded-[3px] text-[11px]">-</button>
+                    <span class="w-3.5 text-center tabular-nums">${Number(r.kids) || 0}</span>
+                    <button type="button" onclick="adjustPartyCount('${r.id}', 'kids', 1)" class="w-5 h-5 border-[1.5px] border-[#074752] bg-[#fbbf24] flex items-center justify-center rounded-[3px] text-[11px]">+</button>
+                  </div>
+                </div>
+              </div>
+
+              ${boughtHtml}
+
+              <div class="bg-[#E0F7F8]/80 border-2 border-[#074752] px-2.5 py-2 space-y-1 text-xs font-black text-[#074752] rounded-[4px]">
+                <div class="flex items-center justify-between w-full">
+                  <span>合共墊支</span>
+                  <span class="tabular-nums text-right ml-auto">$${formatAmt(r.paid)}</span>
+                </div>
+                <div class="flex items-center justify-between w-full text-[#16a34a]">
+                  <span>應收</span>
+                  <span class="tabular-nums text-right ml-auto">${recvText}</span>
+                </div>
+                <div class="flex items-center justify-between w-full text-[#dc2626]">
+                  <span>應付</span>
+                  <span class="tabular-nums text-right ml-auto">${payText}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Sub-tab 3: 皮費底單 (Strict vertical right alignment flush to right border)
+      const receiptsListEl = document.getElementById("all-receipts-list");
+      if (receiptsListEl) {
+        if (appState.receipts.length === 0) {
+          receiptsListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 font-bold">暫時未有數揸手，數簿白紙一張！</div>`;
+        } else {
+          receiptsListEl.innerHTML = appState.receipts.map(r => {
+            const buyer = getUserNameById(r.payerId, r.payerName);
+            const pName = appState.parties.find(p => p.id === r.partyId)?.name || "";
+            const meta = [buyer, pName].filter(Boolean).join(" · ");
+            const badgeHtml = r.photoBase64
+              ? `<button type="button" onclick="viewReceiptPhoto('${r.id}')" class="w-14 h-8 text-xs font-black text-center bg-[#fbbf24] text-[#074752] border-2 border-[#074752] shrink-0 rounded-[4px] inline-flex items-center justify-center leading-none">睇單</button>`
+              : `<span class="w-14 h-8 text-xs font-black text-center bg-slate-100 text-slate-500 border-2 border-slate-300 shrink-0 inline-flex items-center justify-center leading-none rounded-[4px]">冇單</span>`;
+
+            return `
+              <div class="px-3 py-2.5 flex items-center gap-2.5 w-full">
+                ${badgeHtml}
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-baseline justify-between gap-2 w-full">
+                    <div class="text-sm font-black text-[#074752] truncate min-w-0 flex-1">${escapeHtml(r.note)}</div>
+                    <span class="text-sm font-black text-[#074752] tabular-nums text-right shrink-0 ml-auto">$${formatAmt(r.amount)}</span>
+                  </div>
+                  ${meta ? `<div class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(meta)}</div>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+    }
+
+    function buildConciseSettlementText() {
+      const { rows } = computePartySettlement();
+      const blocks = rows.map(r => {
+        const recv = r.diff > 0.05 ? `$${formatAmt(r.diff)}` : `$0`;
+        const pay = r.diff < -0.05 ? `$${formatAmt(Math.abs(r.diff))}` : `$0`;
+        return `${r.name}\n墊支：$${formatAmt(r.paid)} ｜ 應收：${recv} ｜ 應付：${pay}`;
+      });
+      return blocks.join("\n\n");
+    }
+
+    window.openSettlementModal = function() {
+      document.getElementById("settlement-modal-text").textContent = buildConciseSettlementText();
+      document.getElementById("settlement-modal").classList.remove("hidden");
+    };
+
+    window.closeSettlementModal = function() {
+      document.getElementById("settlement-modal").classList.add("hidden");
+    };
+
+    // Silent clipboard write without selecting temporary DOM nodes (prevents waking mobile browser URL bar)
+    window.copySettlementFromModal = async function() {
+      const text = document.getElementById("settlement-modal-text").textContent || "";
+      const successMsg = "三千呢唔夠㗎⋯\n三億啦！三億就一世無憂喇。";
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg, 4000);
+          return;
+        } catch {}
+      }
+
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      ta.style.pointerEvents = "none";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg, 4000);
+      } catch {
+        showToast("Copy 失敗");
+      }
+      document.body.removeChild(ta);
+    };
+
+    function renderAll() {
+      renderGreeting();
+      renderWelcomeHeadcount();
+      renderWishAssigneeOptions();
+      renderShoppingView();
+      syncReceiptPayerAndParty();
+      renderSummaryView();
+    }
+
+    // ==================== BOOT APP ====================
+    document.addEventListener("gesturestart", (e) => {
+      e.preventDefault();
+    }, { passive: false });
+
+    setupVisualViewportLock();
+    resolveAiApiKey();
+    loadLocalData();
+    document.getElementById("target-datetime-input").value = targetIsoString;
+    updateCountdown();
+    syncReceiptClearBtns();
+    setInterval(updateCountdown, 1000);
+    renderAll();
+
+    if (activeUserName) {
+      setTimeout(() => showToast(`哇${activeUserName}！咩風刮你嚟棒場呀？`, 4000), 250);
+    }
+
+    initRealtimeDatabase();
+  </script>
+</body>
+</html>
